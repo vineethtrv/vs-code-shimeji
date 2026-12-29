@@ -5,6 +5,8 @@ import { FacingDirection, ShimejiState } from '../types';
 interface ManifestSprite {
   id: string;
   originalPath: string;
+  width?: number;
+  height?: number;
 }
 
 interface ManifestFrame {
@@ -36,14 +38,20 @@ export interface ResolvedSpriteFrame {
 export class ManifestSpriteSet {
   private readonly spriteById = new Map<string, string>();
   private readonly animations: Record<string, ManifestAnimation>;
+  private readonly intrinsicSize: number;
 
   constructor(private readonly baseDir: string) {
     const raw = fs.readFileSync(path.join(baseDir, 'manifest.json'), 'utf8');
     const manifest = JSON.parse(raw) as ShimejiManifest;
+    this.intrinsicSize = manifest.sprites[0]?.width ?? 512;
     for (const s of manifest.sprites) {
       this.spriteById.set(s.id, path.join(baseDir, s.originalPath));
     }
     this.animations = manifest.animations;
+  }
+
+  public getIntrinsicSize(): number {
+    return this.intrinsicSize;
   }
 
   /** Returns all unique sprite keys and file paths for preloading in Webview. */

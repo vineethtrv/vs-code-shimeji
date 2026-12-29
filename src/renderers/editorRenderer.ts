@@ -65,7 +65,11 @@ export class EditorRenderer implements vscode.Disposable {
           }
 
           const targetSize = pet.width;
-          const intrinsicSize = spritePath.endsWith('.webp') ? 512 : 64;
+          const intrinsicSize = manifestSet
+            ? manifestSet.getIntrinsicSize()
+            : spritePath.endsWith('.webp')
+              ? 512
+              : 64;
           const scale = targetSize / intrinsicSize;
 
           const maxX = Math.max(0, this.editorWidth - targetSize);
