@@ -21,6 +21,8 @@ export function activate(context: vscode.ExtensionContext): void {
   manifestSets.set('guinea-pig', new ManifestSpriteSet(guineaPigDir));
   const spidermanDir = path.join(context.extensionPath, 'media', 'characters', 'spiderman');
   manifestSets.set('spiderman', new ManifestSpriteSet(spidermanDir));
+  const puppyDir = path.join(context.extensionPath, 'media', 'characters', 'puppy');
+  manifestSets.set('puppy', new ManifestSpriteSet(puppyDir));
 
   const config = vscode.workspace.getConfiguration('shimeji');
   const initialSize = config.get<number>('size', 36);

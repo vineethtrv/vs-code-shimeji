@@ -156,3 +156,24 @@ test('manifest sprite loader resolves 46-sprite Spider-Man animations from shime
   assert.ok(jumpFrame?.filePath.endsWith('.webp'));
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });
+
+test('manifest sprite loader resolves 71-sprite Puppy animations from shimeji.org/u/6rkkxj1h', () => {
+  const puppyDir = path.join(process.cwd(), 'media', 'characters', 'puppy');
+  const set = new ManifestSpriteSet(puppyDir);
+  assert.equal(set.getAllSpriteEntries().size, 71);
+  assert.equal(set.getIntrinsicSize(), 512);
+
+  const walkFrame = set.resolveFrame('walk', 'left', 0);
+  const climbFrame = set.resolveFrame('climb_wall', 'right', 0);
+  const ceilingFrame = set.resolveFrame('climb_ceiling', 'left', 0);
+  const jumpFrame = set.resolveFrame('jump', 'left', 0);
+  const idleFrame = set.resolveFrame('idle', 'left', 0);
+  const dragFrame = set.resolveFrame('drag', 'left', 0);
+
+  assert.ok(walkFrame?.filePath.endsWith('.webp'));
+  assert.equal(climbFrame?.flipX, true);
+  assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
+  assert.ok(jumpFrame?.filePath.endsWith('.webp'));
+  assert.ok(idleFrame?.filePath.endsWith('.webp'));
+  assert.ok(dragFrame?.filePath.endsWith('.webp'));
+});
