@@ -17,8 +17,6 @@ export function activate(context: vscode.ExtensionContext): void {
   const manifestSets = new Map<string, ManifestSpriteSet>();
   const mochiCatDir = path.join(context.extensionPath, 'media', 'characters', 'mochi-cat');
   manifestSets.set('mochi-cat', new ManifestSpriteSet(mochiCatDir));
-  const guineaPigDir = path.join(context.extensionPath, 'media', 'characters', 'guinea-pig');
-  manifestSets.set('guinea-pig', new ManifestSpriteSet(guineaPigDir));
   const spidermanDir = path.join(context.extensionPath, 'media', 'characters', 'spiderman');
   manifestSets.set('spiderman', new ManifestSpriteSet(spidermanDir));
   const puppyDir = path.join(context.extensionPath, 'media', 'characters', 'puppy');

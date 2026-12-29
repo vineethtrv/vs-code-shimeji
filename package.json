@@ -85,7 +85,6 @@
           "type": "string",
           "enum": [
             "mochi-cat",
-            "guinea-pig",
             "spiderman",
             "puppy",
             "pixel-shiba",
