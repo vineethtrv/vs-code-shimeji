@@ -61,7 +61,10 @@ export class ManifestSpriteSet {
     elapsedMs: number
   ): ResolvedSpriteFrame | undefined {
     const animName = this.mapStateToAnimation(state, facing);
-    const anim = this.animations[animName] ?? this.animations['stand'];
+    const anim =
+      this.animations[animName] ??
+      this.animations['stand_left'] ??
+      this.animations['stand'];
     if (!anim || anim.frames.length === 0) {
       return undefined;
     }
@@ -98,28 +101,51 @@ export class ManifestSpriteSet {
   }
 
   private mapStateToAnimation(state: ShimejiState, facing: FacingDirection): string {
+    const dir = facing === 'left' ? 'left' : 'right';
     switch (state) {
       case 'walk':
-        return facing === 'left' ? 'walk_left' : 'walk_right';
+        return `walk_${dir}`;
       case 'crawl':
-        return this.animations['custom_move'] ? 'custom_move' : 'walk_left';
+        return this.animations[`creep_${dir}`]
+          ? `creep_${dir}`
+          : this.animations['custom_move']
+            ? 'custom_move'
+            : `walk_${dir}`;
       case 'climb_wall':
-        return facing === 'left' ? 'climb_left' : 'climb_right';
+        return `climb_${dir}`;
       case 'climb_ceiling':
-        return facing === 'left' ? 'climb_ceiling_left' : 'climb_ceiling_right';
+        return `climb_ceiling_${dir}`;
       case 'jump':
-        return this.animations['bounce'] ? 'bounce' : 'fall';
+        return this.animations[`jump_${dir}`]
+          ? `jump_${dir}`
+          : this.animations['bounce']
+            ? 'bounce'
+            : 'fall';
       case 'fall':
         return 'fall';
       case 'drag':
         return this.animations['drag'] ? 'drag' : 'fall';
       case 'sit':
-        return 'stand';
+        return this.animations[`sit_dangle_${dir}`]
+          ? `sit_dangle_${dir}`
+          : this.animations[`sit_${dir}`]
+            ? `sit_${dir}`
+            : 'stand';
       case 'sleep':
-        return this.animations['custom_move_2'] ? 'custom_move_2' : 'stand';
+        return this.animations[`sprawl_${dir}`]
+          ? `sprawl_${dir}`
+          : this.animations['custom_move_2']
+            ? 'custom_move_2'
+            : 'stand';
       case 'idle':
       default:
-        return this.animations['idle'] ? 'idle' : 'stand';
+        return this.animations[`wink_${dir}`]
+          ? `wink_${dir}`
+          : this.animations[`stand_${dir}`]
+            ? `stand_${dir}`
+            : this.animations['idle']
+              ? 'idle'
+              : 'stand';
     }
   }
 }

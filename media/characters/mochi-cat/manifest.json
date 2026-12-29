@@ -2,1220 +2,534 @@
   "sprites": [
     {
       "id": "sprite-1",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0000.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0000.webp",
       "width": 512,
       "height": 512,
-      "bytes": 14048,
+      "bytes": 16292,
       "originalPath": "sprites/0000.webp"
     },
     {
       "id": "sprite-2",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0001.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0001.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12948,
+      "bytes": 15218,
       "originalPath": "sprites/0001.webp"
     },
     {
       "id": "sprite-3",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0002.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0002.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11988,
+      "bytes": 15676,
       "originalPath": "sprites/0002.webp"
     },
     {
       "id": "sprite-4",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0003.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0003.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11832,
+      "bytes": 14458,
       "originalPath": "sprites/0003.webp"
     },
     {
       "id": "sprite-5",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0004.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0004.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11778,
+      "bytes": 15480,
       "originalPath": "sprites/0004.webp"
     },
     {
       "id": "sprite-6",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0005.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0005.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12328,
+      "bytes": 12820,
       "originalPath": "sprites/0005.webp"
     },
     {
       "id": "sprite-7",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0006.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0006.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12188,
+      "bytes": 13826,
       "originalPath": "sprites/0006.webp"
     },
     {
       "id": "sprite-8",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0007.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0007.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11684,
+      "bytes": 15236,
       "originalPath": "sprites/0007.webp"
     },
     {
       "id": "sprite-9",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0008.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0008.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11768,
+      "bytes": 6984,
       "originalPath": "sprites/0008.webp"
     },
     {
       "id": "sprite-10",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0009.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0009.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12050,
+      "bytes": 9904,
       "originalPath": "sprites/0009.webp"
     },
     {
       "id": "sprite-11",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0010.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0010.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12060,
+      "bytes": 12308,
       "originalPath": "sprites/0010.webp"
     },
     {
       "id": "sprite-12",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0011.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0011.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12136,
+      "bytes": 12370,
       "originalPath": "sprites/0011.webp"
     },
     {
       "id": "sprite-13",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0012.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0012.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12454,
+      "bytes": 10700,
       "originalPath": "sprites/0012.webp"
     },
     {
       "id": "sprite-14",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0013.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0013.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12028,
+      "bytes": 12098,
       "originalPath": "sprites/0013.webp"
     },
     {
       "id": "sprite-15",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0014.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0014.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11068,
+      "bytes": 12070,
       "originalPath": "sprites/0014.webp"
     },
     {
       "id": "sprite-16",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0015.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0015.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11582,
+      "bytes": 13438,
       "originalPath": "sprites/0015.webp"
     },
     {
       "id": "sprite-17",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0016.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0016.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12356,
+      "bytes": 13274,
       "originalPath": "sprites/0016.webp"
     },
     {
       "id": "sprite-18",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0017.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0017.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12024,
+      "bytes": 15696,
       "originalPath": "sprites/0017.webp"
     },
     {
       "id": "sprite-19",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0018.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0018.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11672,
+      "bytes": 15096,
       "originalPath": "sprites/0018.webp"
     },
     {
       "id": "sprite-20",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0019.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0019.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11154,
+      "bytes": 15292,
       "originalPath": "sprites/0019.webp"
     },
     {
       "id": "sprite-21",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0020.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0020.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12864,
+      "bytes": 13908,
       "originalPath": "sprites/0020.webp"
     },
     {
       "id": "sprite-22",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0021.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0021.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11918,
+      "bytes": 12946,
       "originalPath": "sprites/0021.webp"
     },
     {
       "id": "sprite-23",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0022.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0022.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11820,
+      "bytes": 11730,
       "originalPath": "sprites/0022.webp"
     },
     {
       "id": "sprite-24",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0023.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0023.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11786,
+      "bytes": 14946,
       "originalPath": "sprites/0023.webp"
     },
     {
       "id": "sprite-25",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0024.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0024.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12184,
+      "bytes": 15302,
       "originalPath": "sprites/0024.webp"
     },
     {
       "id": "sprite-26",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0025.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0025.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12296,
+      "bytes": 15764,
       "originalPath": "sprites/0025.webp"
     },
     {
       "id": "sprite-27",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0026.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0026.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11676,
+      "bytes": 14662,
       "originalPath": "sprites/0026.webp"
     },
     {
       "id": "sprite-28",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0027.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0027.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11644,
+      "bytes": 16292,
       "originalPath": "sprites/0027.webp"
     },
     {
       "id": "sprite-29",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0028.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0028.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11964,
+      "bytes": 16292,
       "originalPath": "sprites/0028.webp"
     },
     {
       "id": "sprite-30",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0029.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0029.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12000,
+      "bytes": 15302,
       "originalPath": "sprites/0029.webp"
     },
     {
       "id": "sprite-31",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0030.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0030.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12120,
+      "bytes": 15302,
       "originalPath": "sprites/0030.webp"
     },
     {
       "id": "sprite-32",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0031.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0031.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12548,
+      "bytes": 15302,
       "originalPath": "sprites/0031.webp"
     },
     {
       "id": "sprite-33",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0032.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0032.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12004,
+      "bytes": 15696,
       "originalPath": "sprites/0032.webp"
     },
     {
       "id": "sprite-34",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0033.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0033.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11034,
+      "bytes": 15096,
       "originalPath": "sprites/0033.webp"
     },
     {
       "id": "sprite-35",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0034.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0034.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11622,
+      "bytes": 15096,
       "originalPath": "sprites/0034.webp"
     },
     {
       "id": "sprite-36",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0035.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0035.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12104,
+      "bytes": 15096,
       "originalPath": "sprites/0035.webp"
     },
     {
       "id": "sprite-37",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0036.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0036.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11882,
+      "bytes": 13274,
       "originalPath": "sprites/0036.webp"
     },
     {
       "id": "sprite-38",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0037.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0037.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11616,
+      "bytes": 13438,
       "originalPath": "sprites/0037.webp"
     },
     {
       "id": "sprite-39",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0038.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0038.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11044,
+      "bytes": 15696,
       "originalPath": "sprites/0038.webp"
     },
     {
       "id": "sprite-40",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0039.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0039.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12148,
+      "bytes": 15696,
       "originalPath": "sprites/0039.webp"
     },
     {
       "id": "sprite-41",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0040.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0040.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12658,
+      "bytes": 13274,
       "originalPath": "sprites/0040.webp"
     },
     {
       "id": "sprite-42",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0041.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0041.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11508,
+      "bytes": 12370,
       "originalPath": "sprites/0041.webp"
     },
     {
       "id": "sprite-43",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0042.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0042.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12078,
+      "bytes": 12308,
       "originalPath": "sprites/0042.webp"
     },
     {
       "id": "sprite-44",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0043.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0043.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11892,
+      "bytes": 12308,
       "originalPath": "sprites/0043.webp"
     },
     {
       "id": "sprite-45",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0044.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0044.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11622,
+      "bytes": 9904,
       "originalPath": "sprites/0044.webp"
     },
     {
       "id": "sprite-46",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0045.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0045.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12042,
+      "bytes": 12370,
       "originalPath": "sprites/0045.webp"
     },
     {
       "id": "sprite-47",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0046.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0046.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11646,
+      "bytes": 12370,
       "originalPath": "sprites/0046.webp"
     },
     {
       "id": "sprite-48",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0047.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0047.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11140,
+      "bytes": 12370,
       "originalPath": "sprites/0047.webp"
     },
     {
       "id": "sprite-49",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0048.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0048.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11158,
+      "bytes": 9904,
       "originalPath": "sprites/0048.webp"
     },
     {
       "id": "sprite-50",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0049.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0049.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11152,
+      "bytes": 12308,
       "originalPath": "sprites/0049.webp"
     },
     {
       "id": "sprite-51",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0050.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0050.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12100,
+      "bytes": 12308,
       "originalPath": "sprites/0050.webp"
     },
     {
       "id": "sprite-52",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0051.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0051.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11708,
+      "bytes": 12308,
       "originalPath": "sprites/0051.webp"
     },
     {
       "id": "sprite-53",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0052.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0052.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11902,
+      "bytes": 9904,
       "originalPath": "sprites/0052.webp"
     },
     {
       "id": "sprite-54",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0053.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0053.webp",
       "width": 512,
       "height": 512,
-      "bytes": 10690,
+      "bytes": 12370,
       "originalPath": "sprites/0053.webp"
     },
     {
       "id": "sprite-55",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0054.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0054.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11182,
+      "bytes": 11730,
       "originalPath": "sprites/0054.webp"
     },
     {
       "id": "sprite-56",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0055.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0055.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11778,
+      "bytes": 12946,
       "originalPath": "sprites/0055.webp"
     },
     {
       "id": "sprite-57",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0056.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0056.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11562,
+      "bytes": 12946,
       "originalPath": "sprites/0056.webp"
     },
     {
       "id": "sprite-58",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0057.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0057.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12218,
+      "bytes": 13908,
       "originalPath": "sprites/0057.webp"
     },
     {
       "id": "sprite-59",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0058.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0058.webp",
       "width": 512,
       "height": 512,
-      "bytes": 12218,
+      "bytes": 11730,
       "originalPath": "sprites/0058.webp"
     },
     {
       "id": "sprite-60",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0059.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0059.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11562,
+      "bytes": 12820,
       "originalPath": "sprites/0059.webp"
     },
     {
       "id": "sprite-61",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0060.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0060.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11778,
+      "bytes": 15480,
       "originalPath": "sprites/0060.webp"
     },
     {
       "id": "sprite-62",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0061.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0061.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11182,
+      "bytes": 15236,
       "originalPath": "sprites/0061.webp"
     },
     {
       "id": "sprite-63",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0062.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0062.webp",
       "width": 512,
       "height": 512,
-      "bytes": 10690,
+      "bytes": 15292,
       "originalPath": "sprites/0062.webp"
     },
     {
       "id": "sprite-64",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0063.webp",
+      "path": "/assets/cmxq1od3x000btxdxtraqltcc/webp/sprites/0063.webp",
       "width": 512,
       "height": 512,
-      "bytes": 11902,
+      "bytes": 15292,
       "originalPath": "sprites/0063.webp"
-    },
-    {
-      "id": "sprite-65",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0064.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11708,
-      "originalPath": "sprites/0064.webp"
-    },
-    {
-      "id": "sprite-66",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0065.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12100,
-      "originalPath": "sprites/0065.webp"
-    },
-    {
-      "id": "sprite-67",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0066.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11152,
-      "originalPath": "sprites/0066.webp"
-    },
-    {
-      "id": "sprite-68",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0067.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11158,
-      "originalPath": "sprites/0067.webp"
-    },
-    {
-      "id": "sprite-69",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0068.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11140,
-      "originalPath": "sprites/0068.webp"
-    },
-    {
-      "id": "sprite-70",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0069.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11646,
-      "originalPath": "sprites/0069.webp"
-    },
-    {
-      "id": "sprite-71",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0070.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12042,
-      "originalPath": "sprites/0070.webp"
-    },
-    {
-      "id": "sprite-72",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0071.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11622,
-      "originalPath": "sprites/0071.webp"
-    },
-    {
-      "id": "sprite-73",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0072.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11892,
-      "originalPath": "sprites/0072.webp"
-    },
-    {
-      "id": "sprite-74",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0073.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12078,
-      "originalPath": "sprites/0073.webp"
-    },
-    {
-      "id": "sprite-75",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0074.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11508,
-      "originalPath": "sprites/0074.webp"
-    },
-    {
-      "id": "sprite-76",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0075.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12658,
-      "originalPath": "sprites/0075.webp"
-    },
-    {
-      "id": "sprite-77",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0076.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12148,
-      "originalPath": "sprites/0076.webp"
-    },
-    {
-      "id": "sprite-78",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0077.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12560,
-      "originalPath": "sprites/0077.webp"
-    },
-    {
-      "id": "sprite-79",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0078.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12102,
-      "originalPath": "sprites/0078.webp"
-    },
-    {
-      "id": "sprite-80",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0079.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11722,
-      "originalPath": "sprites/0079.webp"
-    },
-    {
-      "id": "sprite-81",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0080.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11550,
-      "originalPath": "sprites/0080.webp"
-    },
-    {
-      "id": "sprite-82",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0081.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11494,
-      "originalPath": "sprites/0081.webp"
-    },
-    {
-      "id": "sprite-83",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0082.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11022,
-      "originalPath": "sprites/0082.webp"
-    },
-    {
-      "id": "sprite-84",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0083.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9792,
-      "originalPath": "sprites/0083.webp"
-    },
-    {
-      "id": "sprite-85",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0084.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9198,
-      "originalPath": "sprites/0084.webp"
-    },
-    {
-      "id": "sprite-86",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0085.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9560,
-      "originalPath": "sprites/0085.webp"
-    },
-    {
-      "id": "sprite-87",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0086.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9722,
-      "originalPath": "sprites/0086.webp"
-    },
-    {
-      "id": "sprite-88",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0087.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10212,
-      "originalPath": "sprites/0087.webp"
-    },
-    {
-      "id": "sprite-89",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0088.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10594,
-      "originalPath": "sprites/0088.webp"
-    },
-    {
-      "id": "sprite-90",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0089.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11006,
-      "originalPath": "sprites/0089.webp"
-    },
-    {
-      "id": "sprite-91",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0090.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11110,
-      "originalPath": "sprites/0090.webp"
-    },
-    {
-      "id": "sprite-92",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0091.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11106,
-      "originalPath": "sprites/0091.webp"
-    },
-    {
-      "id": "sprite-93",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0092.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12560,
-      "originalPath": "sprites/0092.webp"
-    },
-    {
-      "id": "sprite-94",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0093.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12472,
-      "originalPath": "sprites/0093.webp"
-    },
-    {
-      "id": "sprite-95",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0094.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12168,
-      "originalPath": "sprites/0094.webp"
-    },
-    {
-      "id": "sprite-96",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0095.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12020,
-      "originalPath": "sprites/0095.webp"
-    },
-    {
-      "id": "sprite-97",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0096.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12710,
-      "originalPath": "sprites/0096.webp"
-    },
-    {
-      "id": "sprite-98",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0097.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12472,
-      "originalPath": "sprites/0097.webp"
-    },
-    {
-      "id": "sprite-99",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0098.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12168,
-      "originalPath": "sprites/0098.webp"
-    },
-    {
-      "id": "sprite-100",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0099.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12020,
-      "originalPath": "sprites/0099.webp"
-    },
-    {
-      "id": "sprite-101",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0100.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12710,
-      "originalPath": "sprites/0100.webp"
-    },
-    {
-      "id": "sprite-102",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0101.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12428,
-      "originalPath": "sprites/0101.webp"
-    },
-    {
-      "id": "sprite-103",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0102.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12062,
-      "originalPath": "sprites/0102.webp"
-    },
-    {
-      "id": "sprite-104",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0103.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11786,
-      "originalPath": "sprites/0103.webp"
-    },
-    {
-      "id": "sprite-105",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0104.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11168,
-      "originalPath": "sprites/0104.webp"
-    },
-    {
-      "id": "sprite-106",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0105.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9988,
-      "originalPath": "sprites/0105.webp"
-    },
-    {
-      "id": "sprite-107",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0106.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10310,
-      "originalPath": "sprites/0106.webp"
-    },
-    {
-      "id": "sprite-108",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0107.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10452,
-      "originalPath": "sprites/0107.webp"
-    },
-    {
-      "id": "sprite-109",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0108.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10554,
-      "originalPath": "sprites/0108.webp"
-    },
-    {
-      "id": "sprite-110",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0109.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10722,
-      "originalPath": "sprites/0109.webp"
-    },
-    {
-      "id": "sprite-111",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0110.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10504,
-      "originalPath": "sprites/0110.webp"
-    },
-    {
-      "id": "sprite-112",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0111.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10548,
-      "originalPath": "sprites/0111.webp"
-    },
-    {
-      "id": "sprite-113",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0112.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10564,
-      "originalPath": "sprites/0112.webp"
-    },
-    {
-      "id": "sprite-114",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0113.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10508,
-      "originalPath": "sprites/0113.webp"
-    },
-    {
-      "id": "sprite-115",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0114.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10178,
-      "originalPath": "sprites/0114.webp"
-    },
-    {
-      "id": "sprite-116",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0115.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10232,
-      "originalPath": "sprites/0115.webp"
-    },
-    {
-      "id": "sprite-117",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0116.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10798,
-      "originalPath": "sprites/0116.webp"
-    },
-    {
-      "id": "sprite-118",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0117.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10608,
-      "originalPath": "sprites/0117.webp"
-    },
-    {
-      "id": "sprite-119",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0118.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10548,
-      "originalPath": "sprites/0118.webp"
-    },
-    {
-      "id": "sprite-120",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0119.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10648,
-      "originalPath": "sprites/0119.webp"
-    },
-    {
-      "id": "sprite-121",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0120.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10576,
-      "originalPath": "sprites/0120.webp"
-    },
-    {
-      "id": "sprite-122",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0121.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12520,
-      "originalPath": "sprites/0121.webp"
-    },
-    {
-      "id": "sprite-123",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0122.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12186,
-      "originalPath": "sprites/0122.webp"
-    },
-    {
-      "id": "sprite-124",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0123.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 13050,
-      "originalPath": "sprites/0123.webp"
-    },
-    {
-      "id": "sprite-125",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0124.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12868,
-      "originalPath": "sprites/0124.webp"
-    },
-    {
-      "id": "sprite-126",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0125.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12322,
-      "originalPath": "sprites/0125.webp"
-    },
-    {
-      "id": "sprite-127",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0126.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10660,
-      "originalPath": "sprites/0126.webp"
-    },
-    {
-      "id": "sprite-128",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0127.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10254,
-      "originalPath": "sprites/0127.webp"
-    },
-    {
-      "id": "sprite-129",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0128.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10150,
-      "originalPath": "sprites/0128.webp"
-    },
-    {
-      "id": "sprite-130",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0129.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10138,
-      "originalPath": "sprites/0129.webp"
-    },
-    {
-      "id": "sprite-131",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0130.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10672,
-      "originalPath": "sprites/0130.webp"
-    },
-    {
-      "id": "sprite-132",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0131.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10826,
-      "originalPath": "sprites/0131.webp"
-    },
-    {
-      "id": "sprite-133",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0132.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9820,
-      "originalPath": "sprites/0132.webp"
-    },
-    {
-      "id": "sprite-134",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0133.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9346,
-      "originalPath": "sprites/0133.webp"
-    },
-    {
-      "id": "sprite-135",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0134.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9660,
-      "originalPath": "sprites/0134.webp"
-    },
-    {
-      "id": "sprite-136",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0135.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10766,
-      "originalPath": "sprites/0135.webp"
-    },
-    {
-      "id": "sprite-137",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0136.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10770,
-      "originalPath": "sprites/0136.webp"
-    },
-    {
-      "id": "sprite-138",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0137.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9676,
-      "originalPath": "sprites/0137.webp"
-    },
-    {
-      "id": "sprite-139",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0138.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 9698,
-      "originalPath": "sprites/0138.webp"
-    },
-    {
-      "id": "sprite-140",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0139.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10752,
-      "originalPath": "sprites/0139.webp"
-    },
-    {
-      "id": "sprite-141",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0140.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 10690,
-      "originalPath": "sprites/0140.webp"
-    },
-    {
-      "id": "sprite-142",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0141.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12514,
-      "originalPath": "sprites/0141.webp"
-    },
-    {
-      "id": "sprite-143",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0142.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11980,
-      "originalPath": "sprites/0142.webp"
-    },
-    {
-      "id": "sprite-144",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0143.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11726,
-      "originalPath": "sprites/0143.webp"
-    },
-    {
-      "id": "sprite-145",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0144.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11930,
-      "originalPath": "sprites/0144.webp"
-    },
-    {
-      "id": "sprite-146",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0145.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12446,
-      "originalPath": "sprites/0145.webp"
-    },
-    {
-      "id": "sprite-147",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0146.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12484,
-      "originalPath": "sprites/0146.webp"
-    },
-    {
-      "id": "sprite-148",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0147.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11844,
-      "originalPath": "sprites/0147.webp"
-    },
-    {
-      "id": "sprite-149",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0148.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 11620,
-      "originalPath": "sprites/0148.webp"
-    },
-    {
-      "id": "sprite-150",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0149.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12828,
-      "originalPath": "sprites/0149.webp"
-    },
-    {
-      "id": "sprite-151",
-      "path": "/assets/cmxi1b1rw078xm37ry80jh6pw/webp/sprites/0150.webp",
-      "width": 512,
-      "height": 512,
-      "bytes": 12004,
-      "originalPath": "sprites/0150.webp"
     }
   ],
   "animations": {
-    "stand": {
-      "name": "stand",
+    "stand_left": {
+      "name": "stand_left",
       "frames": [
         {
           "spriteId": "sprite-1",
-          "durationMs": 1992.0000000000002
+          "durationMs": 1494.0000000000002
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "stand_right": {
+      "name": "stand_right",
+      "frames": [
+        {
+          "spriteId": "sprite-1",
+          "durationMs": 1494.0000000000002
         }
       ],
       "loop": "ONESHOT"
@@ -1224,148 +538,20 @@
       "name": "walk_left",
       "frames": [
         {
+          "spriteId": "sprite-28",
+          "durationMs": 99.60000000000001
+        },
+        {
           "spriteId": "sprite-2",
-          "durationMs": 116.20000000000002
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-29",
+          "durationMs": 99.60000000000001
         },
         {
           "spriteId": "sprite-3",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-4",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-5",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-6",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-7",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-8",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-9",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-10",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-11",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-12",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-13",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-14",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-15",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-16",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-17",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-18",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-19",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-20",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-19",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-18",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-17",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-16",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-15",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-14",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-13",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-12",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-11",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-10",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-9",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-8",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-7",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-6",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-5",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-4",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-3",
-          "durationMs": 83
+          "durationMs": 99.60000000000001
         }
       ],
       "loop": "LOOP"
@@ -1374,1271 +560,19 @@
       "name": "walk_right",
       "frames": [
         {
+          "spriteId": "sprite-28",
+          "durationMs": 99.60000000000001
+        },
+        {
           "spriteId": "sprite-2",
-          "durationMs": 116.20000000000002
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-29",
+          "durationMs": 99.60000000000001
         },
         {
           "spriteId": "sprite-3",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-4",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-5",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-6",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-7",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-8",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-9",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-10",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-11",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-12",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-13",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-14",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-15",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-16",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-17",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-18",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-19",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-20",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-19",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-18",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-17",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-16",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-15",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-14",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-13",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-12",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-11",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-10",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-9",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-8",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-7",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-6",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-5",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-4",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-3",
-          "durationMs": 83
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "bounce": {
-      "name": "bounce",
-      "frames": [
-        {
-          "spriteId": "sprite-78",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-79",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-80",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-81",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-82",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-83",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-84",
-          "durationMs": 282.20000000000005
-        },
-        {
-          "spriteId": "sprite-85",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-86",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-87",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-88",
-          "durationMs": 132.8
-        },
-        {
-          "spriteId": "sprite-89",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-90",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-91",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-92",
-          "durationMs": 182.60000000000002
-        }
-      ],
-      "loop": "ONESHOT"
-    },
-    "idle": {
-      "name": "idle",
-      "frames": [
-        {
-          "spriteId": "sprite-102",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-103",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-104",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-105",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-106",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-107",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-108",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-109",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-110",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-111",
-          "durationMs": 199.20000000000002
-        },
-        {
-          "spriteId": "sprite-112",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-113",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-114",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-115",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-116",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-117",
-          "durationMs": 166
-        },
-        {
-          "spriteId": "sprite-118",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-119",
-          "durationMs": 166
-        },
-        {
-          "spriteId": "sprite-120",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-121",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-120",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-119",
-          "durationMs": 166
-        },
-        {
-          "spriteId": "sprite-118",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-117",
-          "durationMs": 166
-        },
-        {
-          "spriteId": "sprite-116",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-115",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-114",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-113",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-112",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-111",
-          "durationMs": 199.20000000000002
-        },
-        {
-          "spriteId": "sprite-110",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-109",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-108",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-107",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-106",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-105",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-104",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-103",
-          "durationMs": 83
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "climb_ceiling_left": {
-      "name": "climb_ceiling_left",
-      "frames": [
-        {
-          "spriteId": "sprite-21",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-22",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-23",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-24",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-25",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-26",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-27",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-28",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-29",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-30",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-31",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-32",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-33",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-34",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-35",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-36",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-37",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-38",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-39",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-38",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-37",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-36",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-35",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-34",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-33",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-32",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-31",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-30",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-29",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-28",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-27",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-26",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-25",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-24",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-23",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-22",
-          "durationMs": 99.60000000000001
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "climb_ceiling_right": {
-      "name": "climb_ceiling_right",
-      "frames": [
-        {
-          "spriteId": "sprite-21",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-22",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-23",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-24",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-25",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-26",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-27",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-28",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-29",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-30",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-31",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-32",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-33",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-34",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-35",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-36",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-37",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-38",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-39",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-38",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-37",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-36",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-35",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-34",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-33",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-32",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-31",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-30",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-29",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-28",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-27",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-26",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-25",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-24",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-23",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-22",
-          "durationMs": 99.60000000000001
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "climb_left": {
-      "name": "climb_left",
-      "frames": [
-        {
-          "spriteId": "sprite-40",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-41",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-42",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-43",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-44",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-45",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-46",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-47",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-48",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-49",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-50",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-51",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-52",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-53",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-54",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-55",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-56",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-57",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-58",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-57",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-56",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-55",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-54",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-53",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-52",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-51",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-50",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-49",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-48",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-47",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-46",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-45",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-44",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-43",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-42",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-41",
-          "durationMs": 116.20000000000002
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "climb_right": {
-      "name": "climb_right",
-      "frames": [
-        {
-          "spriteId": "sprite-40",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-41",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-42",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-43",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-44",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-45",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-46",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-47",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-48",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-49",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-50",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-51",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-52",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-53",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-54",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-55",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-56",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-57",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-58",
-          "durationMs": 33.2
-        },
-        {
-          "spriteId": "sprite-57",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-56",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-55",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-54",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-53",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-52",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-51",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-50",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-49",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-48",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-47",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-46",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-45",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-44",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-43",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-42",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-41",
-          "durationMs": 116.20000000000002
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "descend_left": {
-      "name": "descend_left",
-      "frames": [
-        {
-          "spriteId": "sprite-59",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-60",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-61",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-62",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-63",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-64",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-65",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-66",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-67",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-68",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-69",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-70",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-71",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-72",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-73",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-74",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-75",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-76",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-77",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-76",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-75",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-74",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-73",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-72",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-71",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-70",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-69",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-68",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-67",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-66",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-65",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-64",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-63",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-62",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-61",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-60",
-          "durationMs": 99.60000000000001
-        }
-      ],
-      "loop": "LOOP"
-    },
-    "descend_right": {
-      "name": "descend_right",
-      "frames": [
-        {
-          "spriteId": "sprite-59",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-60",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-61",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-62",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-63",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-64",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-65",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-66",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-67",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-68",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-69",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-70",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-71",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-72",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-73",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-74",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-75",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-76",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-77",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-76",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-75",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-74",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-73",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-72",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-71",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-70",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-69",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-68",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-67",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-66",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-65",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-64",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-63",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-62",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-61",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-60",
           "durationMs": 99.60000000000001
         }
       ],
@@ -2648,8 +582,264 @@
       "name": "fall",
       "frames": [
         {
-          "spriteId": "sprite-93",
-          "durationMs": 99.60000000000001
+          "spriteId": "sprite-4",
+          "durationMs": 4150
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "bounce_left": {
+      "name": "bounce_left",
+      "frames": [
+        {
+          "spriteId": "sprite-16",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-17",
+          "durationMs": 132.8
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "bounce_right": {
+      "name": "bounce_right",
+      "frames": [
+        {
+          "spriteId": "sprite-16",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-17",
+          "durationMs": 132.8
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "climb_left": {
+      "name": "climb_left",
+      "frames": [
+        {
+          "spriteId": "sprite-12",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-42",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-10",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-11",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-43",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-44",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-45",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-46",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "climb_right": {
+      "name": "climb_right",
+      "frames": [
+        {
+          "spriteId": "sprite-12",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-42",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-10",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-11",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-43",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-44",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-45",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-46",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "climb_ceiling_left": {
+      "name": "climb_ceiling_left",
+      "frames": [
+        {
+          "spriteId": "sprite-23",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-55",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-21",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-22",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-56",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-57",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-58",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-59",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "climb_ceiling_right": {
+      "name": "climb_ceiling_right",
+      "frames": [
+        {
+          "spriteId": "sprite-23",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-55",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-21",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-22",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-56",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-57",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-58",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-59",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "descend_left": {
+      "name": "descend_left",
+      "frames": [
+        {
+          "spriteId": "sprite-47",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-48",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-49",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-50",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-51",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-52",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-53",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-54",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "descend_right": {
+      "name": "descend_right",
+      "frames": [
+        {
+          "spriteId": "sprite-47",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-48",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-49",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-50",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-51",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-52",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-53",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-54",
+          "durationMs": 66.4
         }
       ],
       "loop": "LOOP"
@@ -2658,28 +848,28 @@
       "name": "drag",
       "frames": [
         {
-          "spriteId": "sprite-94",
-          "durationMs": 116.20000000000002
+          "spriteId": "sprite-7",
+          "durationMs": 132.8
         },
         {
-          "spriteId": "sprite-95",
-          "durationMs": 83
+          "spriteId": "sprite-5",
+          "durationMs": 132.8
         },
         {
-          "spriteId": "sprite-96",
-          "durationMs": 116.20000000000002
+          "spriteId": "sprite-6",
+          "durationMs": 132.8
         },
         {
-          "spriteId": "sprite-97",
-          "durationMs": 116.20000000000002
+          "spriteId": "sprite-8",
+          "durationMs": 132.8
         },
         {
-          "spriteId": "sprite-96",
-          "durationMs": 116.20000000000002
+          "spriteId": "sprite-60",
+          "durationMs": 132.8
         },
         {
-          "spriteId": "sprite-95",
-          "durationMs": 83
+          "spriteId": "sprite-61",
+          "durationMs": 132.8
         }
       ],
       "loop": "LOOP"
@@ -2688,160 +878,340 @@
       "name": "fling",
       "frames": [
         {
-          "spriteId": "sprite-98",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-99",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-100",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-101",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-100",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-99",
-          "durationMs": 99.60000000000001
+          "spriteId": "sprite-62",
+          "durationMs": 4150
         }
       ],
       "loop": "LOOP"
     },
-    "custom_move": {
-      "name": "custom_move",
+    "jump_left": {
+      "name": "jump_left",
       "frames": [
         {
-          "spriteId": "sprite-122",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-123",
-          "durationMs": 132.8
-        },
-        {
-          "spriteId": "sprite-124",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-125",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-126",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-127",
-          "durationMs": 132.8
-        },
-        {
-          "spriteId": "sprite-128",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-129",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-130",
-          "durationMs": 132.8
-        },
-        {
-          "spriteId": "sprite-131",
-          "durationMs": 182.60000000000002
-        },
-        {
-          "spriteId": "sprite-132",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-133",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-134",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-135",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-136",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-137",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-138",
-          "durationMs": 83
-        },
-        {
-          "spriteId": "sprite-139",
-          "durationMs": 132.8
-        },
-        {
-          "spriteId": "sprite-140",
-          "durationMs": 99.60000000000001
-        },
-        {
-          "spriteId": "sprite-141",
-          "durationMs": 49.800000000000004
+          "spriteId": "sprite-20",
+          "durationMs": 33.2
         }
       ],
       "loop": "LOOP"
     },
-    "custom_move_2": {
-      "name": "custom_move_2",
+    "jump_right": {
+      "name": "jump_right",
       "frames": [
         {
-          "spriteId": "sprite-142",
-          "durationMs": 149.4
+          "spriteId": "sprite-20",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_up_left": {
+      "name": "jump_up_left",
+      "frames": [
+        {
+          "spriteId": "sprite-63",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_up_right": {
+      "name": "jump_up_right",
+      "frames": [
+        {
+          "spriteId": "sprite-63",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_down_left": {
+      "name": "jump_down_left",
+      "frames": [
+        {
+          "spriteId": "sprite-64",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_down_right": {
+      "name": "jump_down_right",
+      "frames": [
+        {
+          "spriteId": "sprite-64",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "sit_left": {
+      "name": "sit_left",
+      "frames": [
+        {
+          "spriteId": "sprite-9",
+          "durationMs": 2490
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_right": {
+      "name": "sit_right",
+      "frames": [
+        {
+          "spriteId": "sprite-9",
+          "durationMs": 2490
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_dangle_left": {
+      "name": "sit_dangle_left",
+      "frames": [
+        {
+          "spriteId": "sprite-30",
+          "durationMs": 83
         },
         {
-          "spriteId": "sprite-143",
+          "spriteId": "sprite-26",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-31",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-27",
           "durationMs": 166
         },
         {
-          "spriteId": "sprite-144",
-          "durationMs": 66.4
-        },
+          "spriteId": "sprite-32",
+          "durationMs": 83
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "sit_dangle_right": {
+      "name": "sit_dangle_right",
+      "frames": [
         {
-          "spriteId": "sprite-145",
-          "durationMs": 149.4
-        },
-        {
-          "spriteId": "sprite-146",
-          "durationMs": 66.4
-        },
-        {
-          "spriteId": "sprite-147",
-          "durationMs": 149.4
-        },
-        {
-          "spriteId": "sprite-148",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-149",
-          "durationMs": 116.20000000000002
-        },
-        {
-          "spriteId": "sprite-150",
+          "spriteId": "sprite-30",
           "durationMs": 83
         },
         {
-          "spriteId": "sprite-151",
-          "durationMs": 199.20000000000002
+          "spriteId": "sprite-26",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-31",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-27",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-32",
+          "durationMs": 83
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "sit_look_up_left": {
+      "name": "sit_look_up_left",
+      "frames": [
+        {
+          "spriteId": "sprite-24",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_look_up_right": {
+      "name": "sit_look_up_right",
+      "frames": [
+        {
+          "spriteId": "sprite-24",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_down_left": {
+      "name": "sit_down_left",
+      "frames": [
+        {
+          "spriteId": "sprite-25",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_down_right": {
+      "name": "sit_down_right",
+      "frames": [
+        {
+          "spriteId": "sprite-25",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sprawl_left": {
+      "name": "sprawl_left",
+      "frames": [
+        {
+          "spriteId": "sprite-36",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sprawl_right": {
+      "name": "sprawl_right",
+      "frames": [
+        {
+          "spriteId": "sprite-36",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "wink_left": {
+      "name": "wink_left",
+      "frames": [
+        {
+          "spriteId": "sprite-13",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-14",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-15",
+          "durationMs": 332
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "wink_right": {
+      "name": "wink_right",
+      "frames": [
+        {
+          "spriteId": "sprite-13",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-14",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-15",
+          "durationMs": 332
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "tripping_left": {
+      "name": "tripping_left",
+      "frames": [
+        {
+          "spriteId": "sprite-37",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-38",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-39",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-40",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-41",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "tripping_right": {
+      "name": "tripping_right",
+      "frames": [
+        {
+          "spriteId": "sprite-37",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-38",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-39",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-40",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-41",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "creep_left": {
+      "name": "creep_left",
+      "frames": [
+        {
+          "spriteId": "sprite-18",
+          "durationMs": 464.80000000000007
+        },
+        {
+          "spriteId": "sprite-33",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-19",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-34",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-35",
+          "durationMs": 398.40000000000003
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "creep_right": {
+      "name": "creep_right",
+      "frames": [
+        {
+          "spriteId": "sprite-18",
+          "durationMs": 464.80000000000007
+        },
+        {
+          "spriteId": "sprite-33",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-19",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-34",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-35",
+          "durationMs": 398.40000000000003
         }
       ],
       "loop": "LOOP"
@@ -2849,105 +1219,69 @@
   },
   "defaultAnimation": "fall",
   "animationOrder": [
-    "stand",
+    "stand_left",
+    "stand_right",
     "walk_left",
     "walk_right",
-    "bounce",
-    "idle",
-    "climb_ceiling_left",
-    "climb_ceiling_right",
+    "fall",
+    "bounce_left",
+    "bounce_right",
     "climb_left",
     "climb_right",
+    "climb_ceiling_left",
+    "climb_ceiling_right",
     "descend_left",
     "descend_right",
-    "fall",
     "drag",
     "fling",
-    "custom_move",
-    "custom_move_2"
+    "jump_left",
+    "jump_right",
+    "jump_up_left",
+    "jump_up_right",
+    "jump_down_left",
+    "jump_down_right",
+    "sit_left",
+    "sit_right",
+    "sit_dangle_left",
+    "sit_dangle_right",
+    "sit_look_up_left",
+    "sit_look_up_right",
+    "sit_down_left",
+    "sit_down_right",
+    "sprawl_left",
+    "sprawl_right",
+    "wink_left",
+    "wink_right",
+    "tripping_left",
+    "tripping_right",
+    "creep_left",
+    "creep_right"
   ],
   "imageOrder": [
     "sprite-1",
+    "sprite-28",
     "sprite-2",
+    "sprite-29",
     "sprite-3",
     "sprite-4",
-    "sprite-5",
-    "sprite-6",
-    "sprite-7",
-    "sprite-8",
-    "sprite-9",
-    "sprite-10",
-    "sprite-11",
-    "sprite-12",
-    "sprite-13",
-    "sprite-14",
-    "sprite-15",
     "sprite-16",
     "sprite-17",
-    "sprite-18",
-    "sprite-19",
-    "sprite-20",
-    "sprite-78",
-    "sprite-79",
-    "sprite-80",
-    "sprite-81",
-    "sprite-82",
-    "sprite-83",
-    "sprite-84",
-    "sprite-85",
-    "sprite-86",
-    "sprite-87",
-    "sprite-88",
-    "sprite-89",
-    "sprite-90",
-    "sprite-91",
-    "sprite-92",
-    "sprite-102",
-    "sprite-103",
-    "sprite-104",
-    "sprite-105",
-    "sprite-106",
-    "sprite-107",
-    "sprite-108",
-    "sprite-109",
-    "sprite-110",
-    "sprite-111",
-    "sprite-112",
-    "sprite-113",
-    "sprite-114",
-    "sprite-115",
-    "sprite-116",
-    "sprite-117",
-    "sprite-118",
-    "sprite-119",
-    "sprite-120",
-    "sprite-121",
-    "sprite-21",
-    "sprite-22",
-    "sprite-23",
-    "sprite-24",
-    "sprite-25",
-    "sprite-26",
-    "sprite-27",
-    "sprite-28",
-    "sprite-29",
-    "sprite-30",
-    "sprite-31",
-    "sprite-32",
-    "sprite-33",
-    "sprite-34",
-    "sprite-35",
-    "sprite-36",
-    "sprite-37",
-    "sprite-38",
-    "sprite-39",
-    "sprite-40",
-    "sprite-41",
+    "sprite-12",
     "sprite-42",
+    "sprite-10",
+    "sprite-11",
     "sprite-43",
     "sprite-44",
     "sprite-45",
     "sprite-46",
+    "sprite-23",
+    "sprite-55",
+    "sprite-21",
+    "sprite-22",
+    "sprite-56",
+    "sprite-57",
+    "sprite-58",
+    "sprite-59",
     "sprite-47",
     "sprite-48",
     "sprite-49",
@@ -2956,67 +1290,37 @@
     "sprite-52",
     "sprite-53",
     "sprite-54",
-    "sprite-55",
-    "sprite-56",
-    "sprite-57",
-    "sprite-58",
-    "sprite-59",
+    "sprite-7",
+    "sprite-5",
+    "sprite-6",
+    "sprite-8",
     "sprite-60",
     "sprite-61",
     "sprite-62",
+    "sprite-20",
     "sprite-63",
     "sprite-64",
-    "sprite-65",
-    "sprite-66",
-    "sprite-67",
-    "sprite-68",
-    "sprite-69",
-    "sprite-70",
-    "sprite-71",
-    "sprite-72",
-    "sprite-73",
-    "sprite-74",
-    "sprite-75",
-    "sprite-76",
-    "sprite-77",
-    "sprite-93",
-    "sprite-94",
-    "sprite-95",
-    "sprite-96",
-    "sprite-97",
-    "sprite-98",
-    "sprite-99",
-    "sprite-100",
-    "sprite-101",
-    "sprite-122",
-    "sprite-123",
-    "sprite-124",
-    "sprite-125",
-    "sprite-126",
-    "sprite-127",
-    "sprite-128",
-    "sprite-129",
-    "sprite-130",
-    "sprite-131",
-    "sprite-132",
-    "sprite-133",
-    "sprite-134",
-    "sprite-135",
-    "sprite-136",
-    "sprite-137",
-    "sprite-138",
-    "sprite-139",
-    "sprite-140",
-    "sprite-141",
-    "sprite-142",
-    "sprite-143",
-    "sprite-144",
-    "sprite-145",
-    "sprite-146",
-    "sprite-147",
-    "sprite-148",
-    "sprite-149",
-    "sprite-150",
-    "sprite-151"
+    "sprite-9",
+    "sprite-30",
+    "sprite-26",
+    "sprite-31",
+    "sprite-27",
+    "sprite-32",
+    "sprite-24",
+    "sprite-25",
+    "sprite-36",
+    "sprite-13",
+    "sprite-14",
+    "sprite-15",
+    "sprite-37",
+    "sprite-38",
+    "sprite-39",
+    "sprite-40",
+    "sprite-41",
+    "sprite-18",
+    "sprite-33",
+    "sprite-19",
+    "sprite-34",
+    "sprite-35"
   ]
 }

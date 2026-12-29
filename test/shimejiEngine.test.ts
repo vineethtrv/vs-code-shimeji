@@ -86,19 +86,27 @@ test('sprite generator builds valid SVG for character states and facings', () =>
   assert.ok(svgCeiling.includes('scale(1, -1)'));
 });
 
-test('manifest sprite loader resolves 151-frame cat animations from shimeji.org', () => {
+test('manifest sprite loader resolves 64-sprite cat animations from shimeji.org/u/6rdebnsw', () => {
   const catDir = path.join(process.cwd(), 'media', 'characters', 'mochi-cat');
   const set = new ManifestSpriteSet(catDir);
-  assert.equal(set.getAllSpriteEntries().size, 151);
+  assert.equal(set.getAllSpriteEntries().size, 64);
 
   const walkLeft0 = set.resolveFrame('walk', 'left', 0);
-  const walkLeftLater = set.resolveFrame('walk', 'left', 250);
+  const walkLeftLater = set.resolveFrame('walk', 'left', 150);
   const walkRight = set.resolveFrame('walk', 'right', 0);
+  const crawlFrame = set.resolveFrame('crawl', 'left', 0);
+  const climbFrame = set.resolveFrame('climb_wall', 'left', 0);
+  const ceilingFrame = set.resolveFrame('climb_ceiling', 'left', 0);
+  const jumpFrame = set.resolveFrame('jump', 'left', 0);
   const dragFrame = set.resolveFrame('drag', 'left', 0);
 
   assert.ok(walkLeft0?.filePath.endsWith('.webp'));
   assert.ok(walkLeftLater && walkLeftLater.key !== walkLeft0?.key);
   assert.equal(walkLeft0?.flipX, false);
   assert.equal(walkRight?.flipX, true);
+  assert.ok(crawlFrame?.filePath.endsWith('.webp'));
+  assert.ok(climbFrame?.filePath.endsWith('.webp'));
+  assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
+  assert.ok(jumpFrame?.filePath.endsWith('.webp'));
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });
