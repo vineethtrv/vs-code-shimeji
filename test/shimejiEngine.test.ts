@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { getAllCharacters, getCharacter } from '../src/characters/registry.ts';
+import { buildCharacterSvg } from '../src/characters/spriteGenerator.ts';
+import { ShimejiInstance } from '../src/engine/shimejiInstance.ts';
+import { ShimejiManager } from '../src/engine/shimejiManager.ts';
+
+test('character registry provides multiple distinct characters with unique behaviors', () => {
+  const chars = getAllCharacters();
+  assert.ok(chars.length >= 4, 'Expected at least 4 built-in characters');
+
+  const cat = getCharacter('mochi-cat');
+  const shiba = getCharacter('pixel-shiba');
+  const ghost = getCharacter('chibi-ghost');
+
+  assert.notEqual(cat.behavior.walkSpeed, shiba.behavior.walkSpeed);
+  assert.ok(ghost.behavior.gravity < shiba.behavior.gravity, 'Ghost should have lower gravity');
+});
+
+test('shimeji instance falls to floor, walks, climbs wall, and climbs ceiling', () => {
+  const bounds = { width: 300, height: 200 };
+  // Deterministic RNG that always picks high climb probability & walk
+  const pet = new ShimejiInstance('pet-1', 'mochi-cat', 48, bounds, () => 0.1);
+  assert.equal(pet.state, 'fall');
+
+  // Tick until pet lands on floor (maxY = 200 - 48 = 152)
+  for (let i = 0; i < 60; i++) {
+    pet.tick(0.033, bounds, () => 0.1);
+  }
+  assert.equal(Math.round(pet.y), 152);
+
+  // Force walk to right wall and hit it with rng=0.1 (< climbWallChance 0.65)
+  pet.state = 'walk';
+  pet.facing = 'right';
+  pet.x = 250;
+  pet.tick(0.1, bounds, () => 0.1);
+  assert.equal(pet.state, 'climb_wall');
+
+  // Climb from mid-wall to top (y=0) and transition to ceiling climb (rng=0.1 < climbCeilingChance 0.55)
+  pet.y = 50;
+  for (let i = 0; i < 40; i++) {
+    pet.tick(0.05, bounds, () => 0.1);
+    if (pet.state === 'climb_ceiling') {
+      break;
+    }
+  }
+  assert.equal(pet.state, 'climb_ceiling');
+  assert.equal(pet.y, 0);
+});
+
+test('shimeji manager supports multiple pets and live resizing', () => {
+  const manager = new ShimejiManager(48, { width: 400, height: 300 });
+  manager.addPet('mochi-cat');
+  manager.addPet('pixel-shiba');
+  manager.addPet('chibi-ghost');
+  manager.addPet('code-bunny');
+
+  assert.equal(manager.getCount(), 4);
+
+  manager.setSize(96);
+  const snapshots = manager.getSnapshots();
+  assert.equal(snapshots.length, 4);
+  for (const s of snapshots) {
+    assert.equal(s.width, 96);
+    assert.equal(s.height, 96);
+    assert.ok(s.x >= 0 && s.x <= 400 - 96);
+    assert.ok(s.y >= 0 && s.y <= 300 - 96);
+  }
+
+  manager.removeLastPet();
+  assert.equal(manager.getCount(), 3);
+
+  manager.clearPets();
+  assert.equal(manager.getCount(), 0);
+});
+
+test('sprite generator builds valid SVG for character states and facings', () => {
+  const bunny = getCharacter('code-bunny');
+  const svgLeft = buildCharacterSvg(bunny, 'jump', 'left');
+  const svgCeiling = buildCharacterSvg(bunny, 'climb_ceiling', 'right');
+
+  assert.ok(svgLeft.startsWith('<svg'));
+  assert.ok(svgLeft.includes('scale(-1, 1)'));
+  assert.ok(svgCeiling.includes('scale(1, -1)'));
+});

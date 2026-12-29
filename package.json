@@ -1,0 +1,144 @@
+{
+  "name": "cute-shimeji-pets",
+  "displayName": "Cute Shimeji Pets",
+  "description": "Adorable autonomous Shimeji pets that walk, crawl, climb, and jump in your VS Code editor and pet playground.",
+  "version": "0.1.0",
+  "publisher": "shimeji-pets",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "shimeji-pets",
+          "title": "Shimeji Pets",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "shimeji-pets": [
+        {
+          "type": "webview",
+          "id": "shimeji.playgroundView",
+          "name": "Shimeji Playground"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "shimeji.addPet",
+        "title": "Shimeji: Add Pet"
+      },
+      {
+        "command": "shimeji.chooseCharacter",
+        "title": "Shimeji: Choose Character"
+      },
+      {
+        "command": "shimeji.changeSize",
+        "title": "Shimeji: Change Size"
+      },
+      {
+        "command": "shimeji.removeLastPet",
+        "title": "Shimeji: Remove Last Pet"
+      },
+      {
+        "command": "shimeji.clearPets",
+        "title": "Shimeji: Clear All Pets"
+      },
+      {
+        "command": "shimeji.toggleEnabled",
+        "title": "Shimeji: Toggle Enable/Disable"
+      },
+      {
+        "command": "shimeji.quickMenu",
+        "title": "Shimeji: Open Pet Menu"
+      }
+    ],
+    "configuration": {
+      "title": "Cute Shimeji Pets",
+      "properties": {
+        "shimeji.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Shimeji pets."
+        },
+        "shimeji.renderMode": {
+          "type": "string",
+          "enum": [
+            "both",
+            "editor",
+            "panel"
+          ],
+          "default": "both",
+          "description": "Where Shimeji pets appear: inside the active text editor, in the Shimeji Playground panel, or both."
+        },
+        "shimeji.defaultCharacter": {
+          "type": "string",
+          "enum": [
+            "mochi-cat",
+            "pixel-shiba",
+            "chibi-ghost",
+            "code-bunny"
+          ],
+          "default": "mochi-cat",
+          "description": "Default Shimeji character spawned on startup."
+        },
+        "shimeji.size": {
+          "type": "number",
+          "default": 48,
+          "minimum": 24,
+          "maximum": 128,
+          "description": "Size of Shimeji characters in pixels (24 to 128)."
+        },
+        "shimeji.autoSpawn": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically spawn the default Shimeji pet when VS Code starts."
+        },
+        "shimeji.editorFps": {
+          "type": "number",
+          "default": 18,
+          "minimum": 2,
+          "maximum": 30,
+          "description": "Update rate (FPS) for Editor Mode decorations. Higher values are smoother."
+        },
+        "shimeji.editorWidth": {
+          "type": "number",
+          "default": 920,
+          "minimum": 300,
+          "maximum": 3840,
+          "description": "Playable width in pixels for Editor Mode (adjust to match your editor pane width)."
+        },
+        "shimeji.editorHeight": {
+          "type": "number",
+          "default": 560,
+          "minimum": 200,
+          "maximum": 2160,
+          "description": "Playable height in pixels for Editor Mode (adjust to match your editor pane height)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild test/shimejiEngine.test.ts --bundle --outfile=dist/shimejiEngine.test.cjs --format=cjs --platform=node && node --test dist/shimejiEngine.test.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
