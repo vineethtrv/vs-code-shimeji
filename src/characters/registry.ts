@@ -82,8 +82,8 @@ export const CHARACTER_REGISTRY: Record<string, CharacterConfig> = {
   },
   'mascot': {
     id: 'mascot',
-    name: 'Mascot',
-    tagline: 'Animated 102-sprite mascot from shimeji.org/u/bfqgav07 (walks, climbs, bounces, sits, and naps).',
+    name: 'Capybara',
+    tagline: 'Chill 102-sprite capybara from shimeji.org/u/bfqgav07 (walks, climbs, bounces, sits, and naps).',
     primaryColor: '#FFD166',
     accentColor: '#06D6A0',
     eyeColor: '#073B4C',
