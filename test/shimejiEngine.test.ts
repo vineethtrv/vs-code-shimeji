@@ -12,11 +12,11 @@ test('character registry provides multiple distinct characters with unique behav
   assert.ok(chars.length >= 4, 'Expected at least 4 built-in characters');
 
   const cat = getCharacter('mochi-cat');
-  const shiba = getCharacter('pixel-shiba');
+  const puppy = getCharacter('puppy');
   const ghost = getCharacter('chibi-ghost');
 
-  assert.notEqual(cat.behavior.walkSpeed, shiba.behavior.walkSpeed);
-  assert.ok(ghost.behavior.gravity < shiba.behavior.gravity, 'Ghost should have lower gravity');
+  assert.notEqual(cat.behavior.walkSpeed, puppy.behavior.walkSpeed);
+  assert.ok(ghost.behavior.gravity < puppy.behavior.gravity, 'Ghost should have lower gravity');
 });
 
 test('shimeji instance falls to floor, walks, climbs wall, and climbs ceiling', () => {
@@ -53,7 +53,7 @@ test('shimeji instance falls to floor, walks, climbs wall, and climbs ceiling', 
 test('shimeji manager supports multiple pets and live resizing', () => {
   const manager = new ShimejiManager(48, { width: 400, height: 300 });
   manager.addPet('mochi-cat');
-  manager.addPet('pixel-shiba');
+  manager.addPet('puppy');
   manager.addPet('chibi-ghost');
   manager.addPet('code-bunny');
 
