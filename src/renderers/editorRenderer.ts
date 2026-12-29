@@ -14,7 +14,6 @@ export class EditorRenderer implements vscode.Disposable {
   private enabled = true;
   private editorWidth = 920;
   private editorHeight = 560;
-  private editorSize = 36;
 
   constructor(
     spritePaths: Map<string, string>,
@@ -27,10 +26,6 @@ export class EditorRenderer implements vscode.Disposable {
   public setBounds(width: number, height: number): void {
     this.editorWidth = Math.max(300, width);
     this.editorHeight = Math.max(200, height);
-  }
-
-  public setEditorSize(size: number): void {
-    this.editorSize = Math.max(20, Math.min(96, size));
   }
 
   public setEnabled(enabled: boolean): void {
@@ -74,7 +69,7 @@ export class EditorRenderer implements vscode.Disposable {
         continue;
       }
 
-      const targetSize = this.editorSize;
+      const targetSize = pet.width;
       const intrinsicSize = spritePath.endsWith('.webp') ? 512 : 64;
       const scale = targetSize / intrinsicSize;
 

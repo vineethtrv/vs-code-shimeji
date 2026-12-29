@@ -50,7 +50,7 @@ export class ShimejiManager {
   }
 
   public setSize(newSize: number): void {
-    this.size = Math.max(24, Math.min(128, newSize));
+    this.size = Math.max(20, Math.min(128, newSize));
     for (const pet of this.pets) {
       pet.setSize(this.size, this.bounds);
     }

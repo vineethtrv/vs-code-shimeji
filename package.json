@@ -94,10 +94,10 @@
         },
         "shimeji.size": {
           "type": "number",
-          "default": 48,
-          "minimum": 24,
+          "default": 36,
+          "minimum": 20,
           "maximum": 128,
-          "description": "Size of Shimeji characters in pixels (24 to 128)."
+          "description": "Size of Shimeji characters in pixels (20 to 128) for both Editor and Panel."
         },
         "shimeji.autoSpawn": {
           "type": "boolean",
@@ -124,13 +124,6 @@
           "minimum": 200,
           "maximum": 2160,
           "description": "Playable height in pixels for Editor Mode (adjust to match your editor pane height)."
-        },
-        "shimeji.editorSize": {
-          "type": "number",
-          "default": 36,
-          "minimum": 20,
-          "maximum": 96,
-          "description": "Character size in pixels for Editor Mode."
         }
       }
     }

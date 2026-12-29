@@ -62,6 +62,13 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
             this.onStateChanged();
           }
           break;
+        case 'commitSize':
+          if (typeof msg.size === 'number') {
+            void vscode.workspace
+              .getConfiguration('shimeji')
+              .update('size', this.manager.getSize(), vscode.ConfigurationTarget.Global);
+          }
+          break;
         case 'dragStart':
           this.manager.getPet(msg.id)?.startDrag();
           break;
@@ -206,7 +213,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     <button id="addBtn" class="primary">+ Add</button>
     <button id="clearBtn">Clear</button>
     <label class="size-control">
-      Size <input id="sizeSlider" type="range" min="24" max="128" value="${this.manager.getSize()}" />
+      Size <input id="sizeSlider" type="range" min="20" max="128" value="${this.manager.getSize()}" />
     </label>
   </div>
   <div id="stage"></div>
@@ -244,6 +251,9 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
 
     sizeSlider.addEventListener('input', () => {
       vscode.postMessage({ type: 'setSize', size: Number(sizeSlider.value) });
+    });
+    sizeSlider.addEventListener('change', () => {
+      vscode.postMessage({ type: 'commitSize', size: Number(sizeSlider.value) });
     });
 
     stage.addEventListener('pointermove', (e) => {
