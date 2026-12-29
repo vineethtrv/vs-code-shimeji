@@ -36,59 +36,62 @@ export class EditorRenderer implements vscode.Disposable {
   }
 
   public render(snapshots: ShimejiSnapshot[]): void {
-    this.clear();
+    const previousDecorations = this.activeDecorations;
+    const nextDecorations: vscode.TextEditorDecorationType[] = [];
 
-    if (!this.enabled || snapshots.length === 0) {
-      return;
+    if (this.enabled && snapshots.length > 0) {
+      const editor = vscode.window.activeTextEditor;
+      if (editor) {
+        // Anchor to the top visible line (or 0,0 on a brand-new empty tab).
+        const anchorPos = editor.visibleRanges[0]?.start ?? new vscode.Position(0, 0);
+        const anchorRange = new vscode.Range(anchorPos, anchorPos);
+
+        for (const pet of snapshots) {
+          let spritePath: string | undefined;
+          let flipX = false;
+
+          const manifestSet = this.manifestSets.get(pet.characterId);
+          if (manifestSet) {
+            const resolved = manifestSet.resolveFrame(pet.state, pet.facing, pet.stateElapsedMs);
+            spritePath = resolved?.filePath;
+            flipX = resolved?.flipX ?? false;
+          } else {
+            const key = `${pet.characterId}:${pet.state}:${pet.facing}`;
+            spritePath = this.spritePaths.get(key);
+          }
+
+          if (!spritePath) {
+            continue;
+          }
+
+          const targetSize = pet.width;
+          const intrinsicSize = spritePath.endsWith('.webp') ? 512 : 64;
+          const scale = targetSize / intrinsicSize;
+
+          const maxX = Math.max(0, this.editorWidth - targetSize);
+          const maxY = Math.max(0, this.editorHeight - targetSize);
+          const leftPx = Math.round(pet.nx * maxX);
+          const topPx = Math.round(pet.ny * maxY);
+          const scaleX = flipX ? -scale : scale;
+          const translateX = flipX ? targetSize : 0;
+
+          const decorationType = vscode.window.createTextEditorDecorationType({
+            before: {
+              contentIconPath: vscode.Uri.file(spritePath),
+              textDecoration: `none; position: absolute; left: ${leftPx}px; top: ${topPx}px; z-index: 50; pointer-events: none; transform-origin: top left; transform: translate(${translateX}px, 0) scale(${scaleX.toFixed(4)}, ${scale.toFixed(4)});`,
+            },
+          });
+
+          editor.setDecorations(decorationType, [anchorRange]);
+          nextDecorations.push(decorationType);
+        }
+      }
     }
 
-    const editor = vscode.window.activeTextEditor;
-    if (!editor) {
-      return;
-    }
-
-    // Anchor to the top visible line (or 0,0 on a brand-new empty tab).
-    const anchorPos = editor.visibleRanges[0]?.start ?? new vscode.Position(0, 0);
-    const anchorRange = new vscode.Range(anchorPos, anchorPos);
-
-    for (const pet of snapshots) {
-      let spritePath: string | undefined;
-      let flipX = false;
-
-      const manifestSet = this.manifestSets.get(pet.characterId);
-      if (manifestSet) {
-        const resolved = manifestSet.resolveFrame(pet.state, pet.facing, pet.stateElapsedMs);
-        spritePath = resolved?.filePath;
-        flipX = resolved?.flipX ?? false;
-      } else {
-        const key = `${pet.characterId}:${pet.state}:${pet.facing}`;
-        spritePath = this.spritePaths.get(key);
-      }
-
-      if (!spritePath) {
-        continue;
-      }
-
-      const targetSize = pet.width;
-      const intrinsicSize = spritePath.endsWith('.webp') ? 512 : 64;
-      const scale = targetSize / intrinsicSize;
-
-      const maxX = Math.max(0, this.editorWidth - targetSize);
-      const maxY = Math.max(0, this.editorHeight - targetSize);
-      const leftPx = Math.round(pet.nx * maxX);
-      const topPx = Math.round(pet.ny * maxY);
-      const scaleX = flipX ? -scale : scale;
-      const translateX = flipX ? targetSize : 0;
-
-      const decorationType = vscode.window.createTextEditorDecorationType({
-        before: {
-          contentIconPath: vscode.Uri.file(spritePath),
-          textDecoration: `none; position: absolute; left: ${leftPx}px; top: ${topPx}px; z-index: 50; pointer-events: none; transform-origin: top left; transform: translate(${translateX}px, 0) scale(${scaleX.toFixed(4)}, ${scale.toFixed(4)});`,
-        },
-      });
-
-      editor.setDecorations(decorationType, [anchorRange]);
-      this.activeDecorations.push(decorationType);
+    this.activeDecorations = nextDecorations;
+    // Dispose old decorations AFTER applying new ones to prevent blank-frame flicker.
+    for (const dec of previousDecorations) {
+      dec.dispose();
     }
   }
 

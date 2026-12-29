@@ -189,23 +189,21 @@ export function activate(context: vscode.ExtensionContext): void {
     })
   );
 
-  // Independent simulation loops:
-  // - WebviewView runs at smooth 30 FPS.
-  // - Editor Mode runs independently at calmer speed (0.6x) and lower FPS (default 6 FPS) to avoid flicker.
+  // Independent simulation loops: both panelManager and editorManager run at 30 FPS real-time speed.
   let editorFrameAccumulator = 0;
   const tickMs = 33;
 
   loopTimer = setInterval(() => {
     const dt = tickMs / 1000;
     panelManager.tick(dt);
+    editorManager.tick(dt);
     webviewRenderer.render(panelManager.getSnapshots());
 
-    const editorFps = vscode.workspace.getConfiguration('shimeji').get<number>('editorFps', 6);
-    const editorInterval = 1 / Math.max(2, Math.min(20, editorFps));
+    const editorFps = vscode.workspace.getConfiguration('shimeji').get<number>('editorFps', 30);
+    const editorInterval = 1 / Math.max(6, Math.min(30, editorFps));
     editorFrameAccumulator += dt;
     if (editorFrameAccumulator >= editorInterval) {
       editorFrameAccumulator = 0;
-      editorManager.tick(0.08);
       editorRenderer.render(editorManager.getSnapshots());
     }
   }, tickMs);
