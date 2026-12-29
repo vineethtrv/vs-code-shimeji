@@ -110,3 +110,27 @@ test('manifest sprite loader resolves 64-sprite cat animations from shimeji.org/
   assert.ok(jumpFrame?.filePath.endsWith('.webp'));
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });
+
+test('manifest sprite loader resolves 98-sprite guinea pig animations from shimeji.org/u/8nypnnhi', () => {
+  const gpDir = path.join(process.cwd(), 'media', 'characters', 'guinea-pig');
+  const set = new ManifestSpriteSet(gpDir);
+  assert.equal(set.getAllSpriteEntries().size, 98);
+
+  const walkFrame = set.resolveFrame('walk', 'left', 0);
+  const crawlFrame = set.resolveFrame('crawl', 'left', 0);
+  const climbFrame = set.resolveFrame('climb_wall', 'right', 0);
+  const ceilingFrame = set.resolveFrame('climb_ceiling', 'left', 0);
+  const jumpFrame = set.resolveFrame('jump', 'left', 0);
+  const sitFrame = set.resolveFrame('sit', 'left', 0);
+  const sleepFrame = set.resolveFrame('sleep', 'left', 0);
+  const idleFrame = set.resolveFrame('idle', 'left', 0);
+
+  assert.ok(walkFrame?.filePath.endsWith('.webp'));
+  assert.ok(crawlFrame?.filePath.endsWith('.webp'));
+  assert.equal(climbFrame?.flipX, true);
+  assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
+  assert.ok(jumpFrame?.filePath.endsWith('.webp'));
+  assert.ok(sitFrame?.filePath.endsWith('.webp'));
+  assert.ok(sleepFrame?.filePath.endsWith('.webp'));
+  assert.ok(idleFrame?.filePath.endsWith('.webp'));
+});

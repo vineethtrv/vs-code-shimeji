@@ -17,6 +17,8 @@ export function activate(context: vscode.ExtensionContext): void {
   const manifestSets = new Map<string, ManifestSpriteSet>();
   const mochiCatDir = path.join(context.extensionPath, 'media', 'characters', 'mochi-cat');
   manifestSets.set('mochi-cat', new ManifestSpriteSet(mochiCatDir));
+  const guineaPigDir = path.join(context.extensionPath, 'media', 'characters', 'guinea-pig');
+  manifestSets.set('guinea-pig', new ManifestSpriteSet(guineaPigDir));
 
   const config = vscode.workspace.getConfiguration('shimeji');
   const initialSize = config.get<number>('size', 36);

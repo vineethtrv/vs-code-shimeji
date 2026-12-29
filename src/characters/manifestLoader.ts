@@ -108,9 +108,11 @@ export class ManifestSpriteSet {
       case 'crawl':
         return this.animations[`creep_${dir}`]
           ? `creep_${dir}`
-          : this.animations['custom_move']
-            ? 'custom_move'
-            : `walk_${dir}`;
+          : this.animations['motion_1']
+            ? 'motion_1'
+            : this.animations['custom_move']
+              ? 'custom_move'
+              : `walk_${dir}`;
       case 'climb_wall':
         return `climb_${dir}`;
       case 'climb_ceiling':
@@ -128,23 +130,27 @@ export class ManifestSpriteSet {
       case 'sit':
         return this.animations[`sit_dangle_${dir}`]
           ? `sit_dangle_${dir}`
-          : this.animations[`sit_${dir}`]
-            ? `sit_${dir}`
-            : 'stand';
+          : this.animations['eat']
+            ? 'eat'
+            : this.animations[`sit_${dir}`]
+              ? `sit_${dir}`
+              : 'stand';
       case 'sleep':
         return this.animations[`sprawl_${dir}`]
           ? `sprawl_${dir}`
-          : this.animations['custom_move_2']
-            ? 'custom_move_2'
-            : 'stand';
+          : this.animations['motion_2']
+            ? 'motion_2'
+            : this.animations['custom_move_2']
+              ? 'custom_move_2'
+              : 'stand';
       case 'idle':
       default:
         return this.animations[`wink_${dir}`]
           ? `wink_${dir}`
-          : this.animations[`stand_${dir}`]
-            ? `stand_${dir}`
-            : this.animations['idle']
-              ? 'idle'
+          : this.animations['idle']
+            ? 'idle'
+            : this.animations[`stand_${dir}`]
+              ? `stand_${dir}`
               : 'stand';
     }
   }
