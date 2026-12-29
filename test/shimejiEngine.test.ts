@@ -176,3 +176,24 @@ test('manifest sprite loader resolves 102-sprite Mascot animations from shimeji.
   assert.ok(sleepFrame?.filePath.endsWith('.webp'));
   assert.ok(idleFrame?.filePath.endsWith('.webp'));
 });
+
+test('manifest sprite loader resolves 46-sprite Pikachu animations from shimeji.org/u/2aqrfyit', () => {
+  const pikachuDir = path.join(process.cwd(), 'media', 'characters', 'pikachu');
+  const set = new ManifestSpriteSet(pikachuDir);
+  assert.equal(set.getAllSpriteEntries().size, 46);
+  assert.equal(set.getIntrinsicSize(), 128);
+
+  const walkFrame = set.resolveFrame('walk', 'left', 0);
+  const crawlFrame = set.resolveFrame('crawl', 'left', 0);
+  const climbFrame = set.resolveFrame('climb_wall', 'right', 0);
+  const ceilingFrame = set.resolveFrame('climb_ceiling', 'left', 0);
+  const jumpFrame = set.resolveFrame('jump', 'left', 0);
+  const dragFrame = set.resolveFrame('drag', 'left', 0);
+
+  assert.ok(walkFrame?.filePath.endsWith('.webp'));
+  assert.ok(crawlFrame?.filePath.endsWith('.webp'));
+  assert.equal(climbFrame?.flipX, true);
+  assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
+  assert.ok(jumpFrame?.filePath.endsWith('.webp'));
+  assert.ok(dragFrame?.filePath.endsWith('.webp'));
+});
