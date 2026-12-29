@@ -14,6 +14,7 @@ export class EditorRenderer implements vscode.Disposable {
   private enabled = true;
   private editorWidth = 920;
   private editorHeight = 560;
+  private editorSize = 36;
 
   constructor(
     spritePaths: Map<string, string>,
@@ -26,6 +27,10 @@ export class EditorRenderer implements vscode.Disposable {
   public setBounds(width: number, height: number): void {
     this.editorWidth = Math.max(300, width);
     this.editorHeight = Math.max(200, height);
+  }
+
+  public setEditorSize(size: number): void {
+    this.editorSize = Math.max(20, Math.min(96, size));
   }
 
   public setEnabled(enabled: boolean): void {
@@ -69,18 +74,21 @@ export class EditorRenderer implements vscode.Disposable {
         continue;
       }
 
-      const maxX = Math.max(0, this.editorWidth - pet.width);
-      const maxY = Math.max(0, this.editorHeight - pet.height);
+      const targetSize = this.editorSize;
+      const intrinsicSize = spritePath.endsWith('.webp') ? 512 : 64;
+      const scale = targetSize / intrinsicSize;
+
+      const maxX = Math.max(0, this.editorWidth - targetSize);
+      const maxY = Math.max(0, this.editorHeight - targetSize);
       const leftPx = Math.round(pet.nx * maxX);
       const topPx = Math.round(pet.ny * maxY);
-      const flipCss = flipX ? ' transform: scaleX(-1);' : '';
+      const scaleX = flipX ? -scale : scale;
+      const translateX = flipX ? targetSize : 0;
 
       const decorationType = vscode.window.createTextEditorDecorationType({
         before: {
           contentIconPath: vscode.Uri.file(spritePath),
-          width: `${pet.width}px`,
-          height: `${pet.height}px`,
-          textDecoration: `none; position: absolute; left: ${leftPx}px; top: ${topPx}px; z-index: 50; pointer-events: none;${flipCss}`,
+          textDecoration: `none; position: absolute; left: ${leftPx}px; top: ${topPx}px; z-index: 50; pointer-events: none; transform-origin: top left; transform: translate(${translateX}px, 0) scale(${scaleX.toFixed(4)}, ${scale.toFixed(4)});`,
         },
       });
 

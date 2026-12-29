@@ -56,9 +56,11 @@ export function activate(context: vscode.ExtensionContext): void {
     const size = cfg.get<number>('size', 48);
     const editorWidth = cfg.get<number>('editorWidth', 920);
     const editorHeight = cfg.get<number>('editorHeight', 560);
+    const editorSize = cfg.get<number>('editorSize', 36);
 
     manager.setSize(size);
     editorRenderer.setBounds(editorWidth, editorHeight);
+    editorRenderer.setEditorSize(editorSize);
     editorRenderer.setEnabled(enabled && (renderMode === 'both' || renderMode === 'editor'));
     webviewRenderer.setEnabled(enabled && (renderMode === 'both' || renderMode === 'panel'));
     updateStatusBar();

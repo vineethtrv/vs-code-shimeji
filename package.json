@@ -124,6 +124,13 @@
           "minimum": 200,
           "maximum": 2160,
           "description": "Playable height in pixels for Editor Mode (adjust to match your editor pane height)."
+        },
+        "shimeji.editorSize": {
+          "type": "number",
+          "default": 36,
+          "minimum": 20,
+          "maximum": 96,
+          "description": "Character size in pixels for Editor Mode."
         }
       }
     }
