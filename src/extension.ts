@@ -19,8 +19,9 @@ export function activate(context: vscode.ExtensionContext): void {
   manifestSets.set('mochi-cat', new ManifestSpriteSet(mochiCatDir));
 
   const config = vscode.workspace.getConfiguration('shimeji');
-  const initialSize = config.get<number>('size', 48);
-  const manager = new ShimejiManager(initialSize);
+  const initialSize = config.get<number>('size', 36);
+  const panelManager = new ShimejiManager(initialSize);
+  const editorManager = new ShimejiManager(initialSize);
 
   const editorRenderer = new EditorRenderer(spritePaths, manifestSets);
 
@@ -30,18 +31,46 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const updateStatusBar = () => {
     const enabled = vscode.workspace.getConfiguration('shimeji').get<boolean>('enabled', true);
-    const count = manager.getCount();
+    const count = panelManager.getCount();
     statusBarItem.text = enabled ? `$(octoface) ${count}` : '$(octoface) Off';
     statusBarItem.tooltip = 'Cute Shimeji Pets — Click to open pet menu';
     statusBarItem.show();
+  };
+
+  const addPetBoth = (characterId: string) => {
+    panelManager.addPet(characterId);
+    editorManager.addPet(characterId);
+    updateStatusBar();
+  };
+
+  const removeLastPetBoth = () => {
+    panelManager.removeLastPet();
+    editorManager.removeLastPet();
+    updateStatusBar();
+  };
+
+  const clearPetsBoth = () => {
+    panelManager.clearPets();
+    editorManager.clearPets();
+    updateStatusBar();
+  };
+
+  const setSizeBoth = (size: number) => {
+    panelManager.setSize(size);
+    editorManager.setSize(size);
+    updateStatusBar();
   };
 
   const webviewRenderer = new WebviewRenderer(
     context.extensionUri,
     spritePaths,
     manifestSets,
-    manager,
-    updateStatusBar
+    panelManager,
+    {
+      onAddPet: addPetBoth,
+      onClearPets: clearPetsBoth,
+      onSizeChanged: setSizeBoth,
+    }
   );
 
   context.subscriptions.push(
@@ -57,7 +86,7 @@ export function activate(context: vscode.ExtensionContext): void {
     const editorWidth = cfg.get<number>('editorWidth', 920);
     const editorHeight = cfg.get<number>('editorHeight', 560);
 
-    manager.setSize(size);
+    setSizeBoth(size);
     editorRenderer.setBounds(editorWidth, editorHeight);
     editorRenderer.setEnabled(enabled && (renderMode === 'both' || renderMode === 'editor'));
     webviewRenderer.setEnabled(enabled && (renderMode === 'both' || renderMode === 'panel'));
@@ -68,17 +97,16 @@ export function activate(context: vscode.ExtensionContext): void {
 
   if (config.get<boolean>('autoSpawn', true)) {
     const defaultChar = config.get<string>('defaultCharacter', 'mochi-cat');
-    manager.addPet(defaultChar);
-    updateStatusBar();
+    addPetBoth(defaultChar);
   }
 
   // Render immediately on tab switch or scroll (including brand-new empty tabs).
   context.subscriptions.push(
     vscode.window.onDidChangeActiveTextEditor(() => {
-      editorRenderer.render(manager.getSnapshots());
+      editorRenderer.render(editorManager.getSnapshots());
     }),
     vscode.window.onDidChangeTextEditorVisibleRanges(() => {
-      editorRenderer.render(manager.getSnapshots());
+      editorRenderer.render(editorManager.getSnapshots());
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('shimeji')) {
@@ -104,8 +132,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('shimeji.addPet', async () => {
       const charId = await pickCharacter();
       if (charId) {
-        manager.addPet(charId);
-        updateStatusBar();
+        addPetBoth(charId);
       }
     }),
     vscode.commands.registerCommand('shimeji.chooseCharacter', async () => {
@@ -114,8 +141,7 @@ export function activate(context: vscode.ExtensionContext): void {
         await vscode.workspace
           .getConfiguration('shimeji')
           .update('defaultCharacter', charId, vscode.ConfigurationTarget.Global);
-        manager.addPet(charId);
-        updateStatusBar();
+        addPetBoth(charId);
       }
     }),
     vscode.commands.registerCommand('shimeji.changeSize', async () => {
@@ -126,22 +152,20 @@ export function activate(context: vscode.ExtensionContext): void {
           { label: 'Large (64px)', size: 64 },
           { label: 'Extra Large (96px)', size: 96 },
         ],
-        { placeHolder: `Current size: ${manager.getSize()}px` }
+        { placeHolder: `Current size: ${panelManager.getSize()}px` }
       );
       if (picked) {
-        manager.setSize(picked.size);
+        setSizeBoth(picked.size);
         await vscode.workspace
           .getConfiguration('shimeji')
           .update('size', picked.size, vscode.ConfigurationTarget.Global);
       }
     }),
     vscode.commands.registerCommand('shimeji.removeLastPet', () => {
-      manager.removeLastPet();
-      updateStatusBar();
+      removeLastPetBoth();
     }),
     vscode.commands.registerCommand('shimeji.clearPets', () => {
-      manager.clearPets();
-      updateStatusBar();
+      clearPetsBoth();
     }),
     vscode.commands.registerCommand('shimeji.toggleEnabled', async () => {
       const cfg = vscode.workspace.getConfiguration('shimeji');
@@ -157,7 +181,7 @@ export function activate(context: vscode.ExtensionContext): void {
           { label: '$(trash) Clear All Pets', command: 'shimeji.clearPets' },
           { label: '$(eye) Toggle Enable / Disable', command: 'shimeji.toggleEnabled' },
         ],
-        { placeHolder: `Cute Shimeji Pets (${manager.getCount()} active)` }
+        { placeHolder: `Cute Shimeji Pets (${panelManager.getCount()} active)` }
       );
       if (action) {
         await vscode.commands.executeCommand(action.command);
@@ -165,22 +189,24 @@ export function activate(context: vscode.ExtensionContext): void {
     })
   );
 
-  // Simulation loop: 30 FPS physics + webview, throttled editor decoration updates.
+  // Independent simulation loops:
+  // - WebviewView runs at smooth 30 FPS.
+  // - Editor Mode runs independently at calmer speed (0.6x) and lower FPS (default 6 FPS) to avoid flicker.
   let editorFrameAccumulator = 0;
   const tickMs = 33;
 
   loopTimer = setInterval(() => {
     const dt = tickMs / 1000;
-    manager.tick(dt);
-    const snapshots = manager.getSnapshots();
-    webviewRenderer.render(snapshots);
+    panelManager.tick(dt);
+    webviewRenderer.render(panelManager.getSnapshots());
 
-    const editorFps = vscode.workspace.getConfiguration('shimeji').get<number>('editorFps', 18);
-    const editorInterval = 1 / Math.max(2, Math.min(30, editorFps));
+    const editorFps = vscode.workspace.getConfiguration('shimeji').get<number>('editorFps', 6);
+    const editorInterval = 1 / Math.max(2, Math.min(20, editorFps));
     editorFrameAccumulator += dt;
     if (editorFrameAccumulator >= editorInterval) {
       editorFrameAccumulator = 0;
-      editorRenderer.render(snapshots);
+      editorManager.tick(0.08);
+      editorRenderer.render(editorManager.getSnapshots());
     }
   }, tickMs);
 

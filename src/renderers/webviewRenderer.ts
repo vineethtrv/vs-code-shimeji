@@ -20,7 +20,11 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     private readonly spritePaths: Map<string, string>,
     private readonly manifestSets: Map<string, ManifestSpriteSet>,
     private readonly manager: ShimejiManager,
-    private readonly onStateChanged: () => void
+    private readonly callbacks: {
+      onAddPet: (characterId: string) => void;
+      onClearPets: () => void;
+      onSizeChanged: (size: number) => void;
+    }
   ) {}
 
   public setEnabled(enabled: boolean): void {
@@ -48,18 +52,15 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
           break;
         case 'addPet':
           if (typeof msg.characterId === 'string') {
-            this.manager.addPet(msg.characterId);
-            this.onStateChanged();
+            this.callbacks.onAddPet(msg.characterId);
           }
           break;
         case 'clearPets':
-          this.manager.clearPets();
-          this.onStateChanged();
+          this.callbacks.onClearPets();
           break;
         case 'setSize':
           if (typeof msg.size === 'number') {
-            this.manager.setSize(msg.size);
-            this.onStateChanged();
+            this.callbacks.onSizeChanged(msg.size);
           }
           break;
         case 'commitSize':

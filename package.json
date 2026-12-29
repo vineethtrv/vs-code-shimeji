@@ -106,10 +106,10 @@
         },
         "shimeji.editorFps": {
           "type": "number",
-          "default": 18,
+          "default": 6,
           "minimum": 2,
-          "maximum": 30,
-          "description": "Update rate (FPS) for Editor Mode decorations. Higher values are smoother."
+          "maximum": 20,
+          "description": "Update rate (FPS) for Editor Mode decorations. Lower values give smoother, calmer editor animations."
         },
         "shimeji.editorWidth": {
           "type": "number",
