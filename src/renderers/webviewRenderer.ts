@@ -1,5 +1,6 @@
 import * as crypto from 'crypto';
 import * as vscode from 'vscode';
+import { ManifestSpriteSet } from '../characters/manifestLoader';
 import { getAllCharacters } from '../characters/registry';
 import { ShimejiManager } from '../engine/shimejiManager';
 import { ShimejiSnapshot } from '../types';
@@ -17,6 +18,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
   constructor(
     private readonly extensionUri: vscode.Uri,
     private readonly spritePaths: Map<string, string>,
+    private readonly manifestSets: Map<string, ManifestSpriteSet>,
     private readonly manager: ShimejiManager,
     private readonly onStateChanged: () => void
   ) {}
@@ -83,7 +85,24 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     if (!this.view) {
       return;
     }
-    const payload = this.enabled ? snapshots : [];
+    const payload = this.enabled
+      ? snapshots.map((pet) => {
+          const manifestSet = this.manifestSets.get(pet.characterId);
+          if (manifestSet) {
+            const resolved = manifestSet.resolveFrame(pet.state, pet.facing, pet.stateElapsedMs);
+            return {
+              ...pet,
+              spriteKey: resolved ? `${pet.characterId}:${resolved.key}` : `${pet.characterId}:sprite-1`,
+              flipX: resolved?.flipX ?? false,
+            };
+          }
+          return {
+            ...pet,
+            spriteKey: `${pet.characterId}:${pet.state}:${pet.facing}`,
+            flipX: false,
+          };
+        })
+      : [];
     void this.view.webview.postMessage({
       type: 'frame',
       pets: payload,
@@ -98,6 +117,11 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     const spriteUriMap: Record<string, string> = {};
     for (const [key, filePath] of this.spritePaths.entries()) {
       spriteUriMap[key] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
+    }
+    for (const [charId, manifestSet] of this.manifestSets.entries()) {
+      for (const [spriteId, filePath] of manifestSet.getAllSpriteEntries().entries()) {
+        spriteUriMap[charId + ':' + spriteId] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
+      }
     }
 
     const optionsHtml = characters
@@ -269,7 +293,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
           petElements.set(pet.id, el);
         }
 
-        const key = pet.characterId + ':' + pet.state + ':' + pet.facing;
+        const key = pet.spriteKey || (pet.characterId + ':' + pet.state + ':' + pet.facing);
         const src = sprites[key];
         if (src && el.dataset.spriteKey !== key) {
           el.src = src;
@@ -277,7 +301,8 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
         }
         el.style.width = pet.width + 'px';
         el.style.height = pet.height + 'px';
-        el.style.transform = 'translate3d(' + pet.x + 'px, ' + pet.y + 'px, 0)';
+        const scaleX = pet.flipX ? ' scaleX(-1)' : '';
+        el.style.transform = 'translate3d(' + pet.x + 'px, ' + pet.y + 'px, 0)' + scaleX;
       }
 
       for (const [id, el] of petElements.entries()) {

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import * as path from 'node:path';
 import test from 'node:test';
+import { ManifestSpriteSet } from '../src/characters/manifestLoader.ts';
 import { getAllCharacters, getCharacter } from '../src/characters/registry.ts';
 import { buildCharacterSvg } from '../src/characters/spriteGenerator.ts';
 import { ShimejiInstance } from '../src/engine/shimejiInstance.ts';
@@ -82,4 +84,21 @@ test('sprite generator builds valid SVG for character states and facings', () =>
   assert.ok(svgLeft.startsWith('<svg'));
   assert.ok(svgLeft.includes('scale(-1, 1)'));
   assert.ok(svgCeiling.includes('scale(1, -1)'));
+});
+
+test('manifest sprite loader resolves 151-frame cat animations from shimeji.org', () => {
+  const catDir = path.join(process.cwd(), 'media', 'characters', 'mochi-cat');
+  const set = new ManifestSpriteSet(catDir);
+  assert.equal(set.getAllSpriteEntries().size, 151);
+
+  const walkLeft0 = set.resolveFrame('walk', 'left', 0);
+  const walkLeftLater = set.resolveFrame('walk', 'left', 250);
+  const walkRight = set.resolveFrame('walk', 'right', 0);
+  const dragFrame = set.resolveFrame('drag', 'left', 0);
+
+  assert.ok(walkLeft0?.filePath.endsWith('.webp'));
+  assert.ok(walkLeftLater && walkLeftLater.key !== walkLeft0?.key);
+  assert.equal(walkLeft0?.flipX, false);
+  assert.equal(walkRight?.flipX, true);
+  assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });

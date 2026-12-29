@@ -1,20 +1,26 @@
 import * as vscode from 'vscode';
+import { ManifestSpriteSet } from '../characters/manifestLoader';
 import { ShimejiSnapshot } from '../types';
 
 /**
  * Renders Shimeji pets inside the active text editor viewport using
- * TextEditorDecorationType (`after` pseudo-elements) anchored to the top visible line.
+ * TextEditorDecorationType (`before` pseudo-elements) anchored to the top visible line.
  * Works immediately on brand-new/empty tabs before any typing.
  */
 export class EditorRenderer implements vscode.Disposable {
   private activeDecorations: vscode.TextEditorDecorationType[] = [];
   private spritePaths: Map<string, string>;
+  private manifestSets: Map<string, ManifestSpriteSet>;
   private enabled = true;
-  private editorWidth = 1150;
-  private editorHeight = 620;
+  private editorWidth = 920;
+  private editorHeight = 560;
 
-  constructor(spritePaths: Map<string, string>) {
+  constructor(
+    spritePaths: Map<string, string>,
+    manifestSets: Map<string, ManifestSpriteSet> = new Map()
+  ) {
     this.spritePaths = spritePaths;
+    this.manifestSets = manifestSets;
   }
 
   public setBounds(width: number, height: number): void {
@@ -46,8 +52,19 @@ export class EditorRenderer implements vscode.Disposable {
     const anchorRange = new vscode.Range(anchorPos, anchorPos);
 
     for (const pet of snapshots) {
-      const key = `${pet.characterId}:${pet.state}:${pet.facing}`;
-      const spritePath = this.spritePaths.get(key);
+      let spritePath: string | undefined;
+      let flipX = false;
+
+      const manifestSet = this.manifestSets.get(pet.characterId);
+      if (manifestSet) {
+        const resolved = manifestSet.resolveFrame(pet.state, pet.facing, pet.stateElapsedMs);
+        spritePath = resolved?.filePath;
+        flipX = resolved?.flipX ?? false;
+      } else {
+        const key = `${pet.characterId}:${pet.state}:${pet.facing}`;
+        spritePath = this.spritePaths.get(key);
+      }
+
       if (!spritePath) {
         continue;
       }
@@ -56,13 +73,14 @@ export class EditorRenderer implements vscode.Disposable {
       const maxY = Math.max(0, this.editorHeight - pet.height);
       const leftPx = Math.round(pet.nx * maxX);
       const topPx = Math.round(pet.ny * maxY);
+      const flipCss = flipX ? ' transform: scaleX(-1);' : '';
 
       const decorationType = vscode.window.createTextEditorDecorationType({
         before: {
           contentIconPath: vscode.Uri.file(spritePath),
           width: `${pet.width}px`,
           height: `${pet.height}px`,
-          textDecoration: `none; position: absolute; left: ${leftPx}px; top: ${topPx}px; z-index: 50; pointer-events: none;`,
+          textDecoration: `none; position: absolute; left: ${leftPx}px; top: ${topPx}px; z-index: 50; pointer-events: none;${flipCss}`,
         },
       });
 

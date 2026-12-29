@@ -23,6 +23,7 @@ export class ShimejiInstance {
   public isDragged = false;
 
   private stateTimer = 0;
+  private stateElapsedMs = 0;
   private climbWallSide: 'left' | 'right' = 'right';
 
   constructor(
@@ -56,7 +57,8 @@ export class ShimejiInstance {
     this.isDragged = true;
     this.vx = 0;
     this.vy = 0;
-    this.state = 'fall';
+    this.state = 'drag';
+    this.stateElapsedMs = 0;
   }
 
   public moveDrag(x: number, y: number, bounds: PlayBounds): void {
@@ -78,11 +80,14 @@ export class ShimejiInstance {
 
   /** Advance physics & autonomous behavior by dt seconds. */
   public tick(dt: number, bounds: PlayBounds, rng: () => number = Math.random): void {
+    const clampedDt = Math.min(Math.max(dt, 0.001), 0.1);
+    this.stateElapsedMs += clampedDt * 1000;
+
     if (this.isDragged) {
       return;
     }
 
-    const clampedDt = Math.min(Math.max(dt, 0.001), 0.1);
+    const prevState = this.state;
     const maxX = Math.max(0, bounds.width - this.width);
     const maxY = Math.max(0, bounds.height - this.height);
     const behavior = this.character.behavior;
@@ -210,6 +215,10 @@ export class ShimejiInstance {
         break;
       }
     }
+
+    if (this.state !== prevState) {
+      this.stateElapsedMs = 0;
+    }
   }
 
   public toSnapshot(bounds?: PlayBounds): ShimejiSnapshot {
@@ -229,6 +238,7 @@ export class ShimejiInstance {
       state: this.state,
       facing: this.facing,
       isDragged: this.isDragged,
+      stateElapsedMs: Math.round(this.stateElapsedMs),
     };
   }
 

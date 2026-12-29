@@ -8,7 +8,8 @@ export type ShimejiState =
   | 'jump'
   | 'fall'
   | 'sit'
-  | 'sleep';
+  | 'sleep'
+  | 'drag';
 
 export type FacingDirection = 'left' | 'right';
 
@@ -68,6 +69,8 @@ export interface ShimejiSnapshot {
   state: ShimejiState;
   facing: FacingDirection;
   isDragged: boolean;
+  /** Elapsed time in the current state (ms) for multi-frame sprite animations. */
+  stateElapsedMs: number;
 }
 
 /** Bounding box of the surface/viewport where Shimejis move. */

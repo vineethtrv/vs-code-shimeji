@@ -1,5 +1,6 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { ManifestSpriteSet } from './characters/manifestLoader';
 import { getAllCharacters } from './characters/registry';
 import { ensureSpriteAssets } from './characters/spriteGenerator';
 import { ShimejiManager } from './engine/shimejiManager';
@@ -13,11 +14,15 @@ export function activate(context: vscode.ExtensionContext): void {
   const spriteDir = path.join(context.extensionPath, 'media', 'generated');
   const spritePaths = ensureSpriteAssets(spriteDir);
 
+  const manifestSets = new Map<string, ManifestSpriteSet>();
+  const mochiCatDir = path.join(context.extensionPath, 'media', 'characters', 'mochi-cat');
+  manifestSets.set('mochi-cat', new ManifestSpriteSet(mochiCatDir));
+
   const config = vscode.workspace.getConfiguration('shimeji');
   const initialSize = config.get<number>('size', 48);
   const manager = new ShimejiManager(initialSize);
 
-  const editorRenderer = new EditorRenderer(spritePaths);
+  const editorRenderer = new EditorRenderer(spritePaths, manifestSets);
 
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 50);
   statusBarItem.command = 'shimeji.quickMenu';
@@ -34,6 +39,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const webviewRenderer = new WebviewRenderer(
     context.extensionUri,
     spritePaths,
+    manifestSets,
     manager,
     updateStatusBar
   );
