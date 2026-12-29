@@ -86,13 +86,14 @@ test('sprite generator builds valid SVG for character states and facings', () =>
   assert.ok(svgCeiling.includes('scale(1, -1)'));
 });
 
-test('manifest sprite loader resolves 151-sprite cat animations from shimeji.org/u/6moa1a2f', () => {
+test('manifest sprite loader resolves 46-sprite Pusheen cat animations from shimeji.org/u/202h98lz', () => {
   const catDir = path.join(process.cwd(), 'media', 'characters', 'mochi-cat');
   const set = new ManifestSpriteSet(catDir);
-  assert.equal(set.getAllSpriteEntries().size, 151);
+  assert.equal(set.getAllSpriteEntries().size, 46);
+  assert.equal(set.getIntrinsicSize(), 128);
 
   const walkLeft0 = set.resolveFrame('walk', 'left', 0);
-  const walkLeftLater = set.resolveFrame('walk', 'left', 150);
+  const walkLeftLater = set.resolveFrame('walk', 'left', 180);
   const walkRight = set.resolveFrame('walk', 'right', 0);
   const crawlFrame = set.resolveFrame('crawl', 'left', 0);
   const climbFrame = set.resolveFrame('climb_wall', 'left', 0);
