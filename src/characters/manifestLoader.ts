@@ -138,19 +138,23 @@ export class ManifestSpriteSet {
       case 'sit':
         return this.animations[`sit_dangle_${dir}`]
           ? `sit_dangle_${dir}`
-          : this.animations['eat']
-            ? 'eat'
-            : this.animations[`sit_${dir}`]
-              ? `sit_${dir}`
-              : 'stand';
+          : this.animations['sits_down']
+            ? 'sits_down'
+            : this.animations['eat']
+              ? 'eat'
+              : this.animations[`sit_${dir}`]
+                ? `sit_${dir}`
+                : 'stand';
       case 'sleep':
         return this.animations[`sprawl_${dir}`]
           ? `sprawl_${dir}`
-          : this.animations['motion_2']
-            ? 'motion_2'
-            : this.animations['custom_move_2']
-              ? 'custom_move_2'
-              : 'stand';
+          : this.animations['lays_down_and_sleeps']
+            ? 'lays_down_and_sleeps'
+            : this.animations['motion_2']
+              ? 'motion_2'
+              : this.animations['custom_move_2']
+                ? 'custom_move_2'
+                : 'stand';
       case 'idle':
       default:
         return this.animations[`wink_${dir}`]
