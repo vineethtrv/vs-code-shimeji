@@ -6,3 +6,4 @@ test/**
 tsconfig.json
 **/*.ts
 **/*.map
+dist/*.test.cjs

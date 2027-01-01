@@ -25,22 +25,6 @@ export function activate(context: vscode.ExtensionContext): void {
   const manifestSets = new Map<string, ManifestSpriteSet>();
   const mochiCatDir = path.join(context.extensionPath, 'media', 'characters', 'mochi-cat');
   manifestSets.set('mochi-cat', new ManifestSpriteSet(mochiCatDir));
-  const spidermanDir = path.join(context.extensionPath, 'media', 'characters', 'spiderman');
-  manifestSets.set('spiderman', new ManifestSpriteSet(spidermanDir));
-  const puppyDir = path.join(context.extensionPath, 'media', 'characters', 'puppy');
-  manifestSets.set('puppy', new ManifestSpriteSet(puppyDir));
-  const mascotDir = path.join(context.extensionPath, 'media', 'characters', 'mascot');
-  manifestSets.set('mascot', new ManifestSpriteSet(mascotDir));
-  const pikachuDir = path.join(context.extensionPath, 'media', 'characters', 'pikachu');
-  manifestSets.set('pikachu', new ManifestSpriteSet(pikachuDir));
-  const deadpoolDir = path.join(context.extensionPath, 'media', 'characters', 'deadpool');
-  manifestSets.set('deadpool', new ManifestSpriteSet(deadpoolDir));
-  const yuriDir = path.join(context.extensionPath, 'media', 'characters', 'yuri');
-  manifestSets.set('yuri', new ManifestSpriteSet(yuriDir));
-  const nezukoDir = path.join(context.extensionPath, 'media', 'characters', 'nezuko');
-  manifestSets.set('nezuko', new ManifestSpriteSet(nezukoDir));
-  const sonicDir = path.join(context.extensionPath, 'media', 'characters', 'sonic');
-  manifestSets.set('sonic', new ManifestSpriteSet(sonicDir));
 
   const customPetsDir = path.join(context.globalStorageUri.fsPath, 'custom-pets');
   for (const saved of loadSavedCustomPets(customPetsDir)) {

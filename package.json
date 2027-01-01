@@ -4,6 +4,8 @@
   "description": "Adorable autonomous Shimeji pets that walk, crawl, climb, and jump in your VS Code editor and pet playground.",
   "version": "0.1.0",
   "publisher": "shimeji-pets",
+  "license": "MIT",
+  "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -93,14 +95,6 @@
           "type": "string",
           "enum": [
             "mochi-cat",
-            "spiderman",
-            "puppy",
-            "mascot",
-            "pikachu",
-            "deadpool",
-            "yuri",
-            "nezuko",
-            "sonic",
             "chibi-ghost",
             "code-bunny"
           ],
