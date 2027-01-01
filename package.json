@@ -1,11 +1,15 @@
 {
-  "name": "cute-shimeji-pets",
-  "displayName": "Cute Shimeji Pets",
+  "name": "vscode-shimeji-pets",
+  "displayName": "VS Code Shimeji Pets",
   "description": "Adorable autonomous Shimeji pets that walk, crawl, climb, and jump in your VS Code editor and pet playground.",
   "version": "0.1.0",
   "publisher": "vineethtrv",
   "license": "MIT",
   "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vineethtrv/vscode-shimeji-pets.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
