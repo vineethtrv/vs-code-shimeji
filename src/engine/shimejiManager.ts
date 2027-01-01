@@ -8,7 +8,7 @@ export class ShimejiManager {
   private size: number;
   private bounds: PlayBounds;
 
-  constructor(initialSize = 48, initialBounds: PlayBounds = { width: 900, height: 520 }) {
+  constructor(initialSize = 64, initialBounds: PlayBounds = { width: 900, height: 520 }) {
     this.size = initialSize;
     this.bounds = initialBounds;
   }

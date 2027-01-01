@@ -424,7 +424,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
             e.preventDefault();
             e.stopPropagation();
             draggingId = null;
-            const currentWidth = Number(el.dataset.petWidth) || 36;
+            const currentWidth = Number(el.dataset.petWidth) || 64;
             openContextMenu(pet.id, currentWidth, e.clientX, e.clientY);
           });
           stage.appendChild(el);

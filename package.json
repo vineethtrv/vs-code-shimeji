@@ -97,7 +97,7 @@
         },
         "shimeji.size": {
           "type": "number",
-          "default": 36,
+          "default": 64,
           "minimum": 20,
           "maximum": 128,
           "description": "Size of Shimeji characters in pixels (20 to 128) for both Editor and Panel."
