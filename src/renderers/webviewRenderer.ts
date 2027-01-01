@@ -26,7 +26,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       onRemovePet: (id: string) => void;
       onClearPets: () => void;
       onPetSizeChanged: (id: string, size: number) => void;
-      onUploadPet: () => void;
+      onUploadPet: (sourceType?: 'folder' | 'zip') => void;
     },
     private readonly customPetsRoot?: vscode.Uri
   ) {}
@@ -98,7 +98,12 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
           }
           break;
         case 'uploadPet':
-          this.callbacks.onUploadPet();
+          this.callbacks.onUploadPet(
+            msg.sourceType === 'folder' || msg.sourceType === 'zip' ? msg.sourceType : undefined
+          );
+          break;
+        case 'openShimejiOrg':
+          void vscode.env.openExternal(vscode.Uri.parse('https://shimeji.org/'));
           break;
       }
     });
@@ -296,6 +301,74 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       background: #9e2a2b;
       color: #ffffff;
     }
+    #uploadModal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.55);
+    }
+    #uploadModal.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 6px;
+      padding: 12px;
+      background: var(--vscode-editorWidget-background, #252526);
+      color: var(--vscode-editorWidget-foreground, #cccccc);
+      border: 1px solid var(--vscode-editorWidget-border, #454545);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 14px;
+      padding: 0 4px;
+      opacity: 0.75;
+    }
+    .modal-close:hover {
+      opacity: 1;
+    }
+    .modal-steps {
+      margin: 0 0 10px 16px;
+      padding: 0;
+    }
+    .modal-steps li {
+      margin-bottom: 5px;
+    }
+    .modal-link {
+      color: var(--vscode-textLink-foreground, #3794ff);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .modal-actions button {
+      flex: 1;
+      padding: 5px 8px;
+    }
   </style>
 </head>
 <body>
@@ -306,6 +379,26 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     <button id="clearBtn">Clear</button>
   </div>
   <div id="stage"></div>
+  <div id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="uploadModalTitle">Upload Shimeji Pet</span>
+        <button id="uploadModalClose" class="modal-close" title="Close">✕</button>
+      </div>
+      <ol class="modal-steps">
+        <li>
+          Visit <button id="openShimejiOrgBtn" class="modal-link" type="button">shimeji.org ↗</button>
+          and pick any character or mascot.
+        </li>
+        <li>Download the pet's <strong>.zip</strong> archive (or extract its <strong>folder</strong>).</li>
+        <li>Upload it below to spawn it in your Playground &amp; Editor.</li>
+      </ol>
+      <div class="modal-actions">
+        <button id="uploadFolderBtn" class="primary" type="button">📁 Folder</button>
+        <button id="uploadZipBtn" class="primary" type="button">🗜️ .zip</button>
+      </div>
+    </div>
+  </div>
   <div id="contextMenu" role="menu">
     <div class="ctx-section">
       <span>Size <strong id="ctxSizeVal">${this.manager.getSize()}px</strong></span>
@@ -333,6 +426,11 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     const addBtn = document.getElementById('addBtn');
     const uploadBtn = document.getElementById('uploadBtn');
     const clearBtn = document.getElementById('clearBtn');
+    const uploadModal = document.getElementById('uploadModal');
+    const uploadModalClose = document.getElementById('uploadModalClose');
+    const openShimejiOrgBtn = document.getElementById('openShimejiOrgBtn');
+    const uploadFolderBtn = document.getElementById('uploadFolderBtn');
+    const uploadZipBtn = document.getElementById('uploadZipBtn');
     const contextMenu = document.getElementById('contextMenu');
     const ctxSizeSlider = document.getElementById('ctxSizeSlider');
     const ctxSizeVal = document.getElementById('ctxSizeVal');
@@ -367,9 +465,14 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       }
     });
 
+    function closeUploadModal() {
+      uploadModal.classList.remove('open');
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeContextMenu();
+        closeUploadModal();
       }
     });
 
@@ -407,7 +510,29 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     });
 
     uploadBtn.addEventListener('click', () => {
-      vscode.postMessage({ type: 'uploadPet' });
+      closeContextMenu();
+      uploadModal.classList.add('open');
+    });
+
+    uploadModalClose.addEventListener('click', closeUploadModal);
+    uploadModal.addEventListener('click', (e) => {
+      if (e.target === uploadModal) {
+        closeUploadModal();
+      }
+    });
+
+    openShimejiOrgBtn.addEventListener('click', () => {
+      vscode.postMessage({ type: 'openShimejiOrg' });
+    });
+
+    uploadFolderBtn.addEventListener('click', () => {
+      closeUploadModal();
+      vscode.postMessage({ type: 'uploadPet', sourceType: 'folder' });
+    });
+
+    uploadZipBtn.addEventListener('click', () => {
+      closeUploadModal();
+      vscode.postMessage({ type: 'uploadPet', sourceType: 'zip' });
     });
 
     clearBtn.addEventListener('click', () => {

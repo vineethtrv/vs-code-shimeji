@@ -13,15 +13,24 @@ export class ShimejiManager {
     this.bounds = initialBounds;
   }
 
-  public addPet(characterId: string): ShimejiInstance {
+  public addPet(characterId: string, size?: number): ShimejiInstance {
+    const petSize =
+      typeof size === 'number' ? Math.max(20, Math.min(128, size)) : this.size;
     const pet = new ShimejiInstance(
       `shimeji-${this.nextId++}`,
       characterId,
-      this.size,
+      petSize,
       this.bounds
     );
     this.pets.push(pet);
     return pet;
+  }
+
+  public getSavedStates(): Array<{ characterId: string; size: number }> {
+    return this.pets.map((p) => ({
+      characterId: p.character.id,
+      size: p.width,
+    }));
   }
 
   public removeLastPet(): ShimejiInstance | undefined {
@@ -34,6 +43,14 @@ export class ShimejiManager {
       return false;
     }
     this.pets.splice(idx, 1);
+    return true;
+  }
+
+  public removePetByIndex(index: number): boolean {
+    if (index < 0 || index >= this.pets.length) {
+      return false;
+    }
+    this.pets.splice(index, 1);
     return true;
   }
 

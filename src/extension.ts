@@ -48,42 +48,56 @@ export function activate(context: vscode.ExtensionContext): void {
     statusBarItem.show();
   };
 
-  const addPetBoth = (characterId: string) => {
-    panelManager.addPet(characterId);
-    editorManager.addPet(characterId);
+  const SAVED_PETS_KEY = 'shimeji.savedPets';
+  const persistActivePets = () => {
+    void context.globalState.update(SAVED_PETS_KEY, panelManager.getSavedStates());
+  };
+
+  const addPetBoth = (characterId: string, size?: number, persist = true) => {
+    panelManager.addPet(characterId, size);
+    editorManager.addPet(characterId, size);
     updateStatusBar();
+    if (persist) {
+      persistActivePets();
+    }
   };
 
   const removeLastPetBoth = () => {
     panelManager.removeLastPet();
     editorManager.removeLastPet();
     updateStatusBar();
+    persistActivePets();
   };
 
   const clearPetsBoth = () => {
     panelManager.clearPets();
     editorManager.clearPets();
     updateStatusBar();
+    persistActivePets();
   };
 
   const setSizeBoth = (size: number) => {
     panelManager.setSize(size);
     editorManager.setSize(size);
     updateStatusBar();
+    persistActivePets();
   };
 
   const clonePetBoth = (id: string) => {
     const cloned = panelManager.clonePet(id);
     if (cloned) {
-      editorManager.addPet(cloned.character.id);
+      editorManager.addPet(cloned.character.id, cloned.width);
       updateStatusBar();
+      persistActivePets();
     }
   };
 
   const removePetBoth = (id: string) => {
-    if (panelManager.removePetById(id)) {
-      editorManager.removeLastPet();
+    const idx = panelManager.getPetIndex(id);
+    if (idx !== -1 && panelManager.removePetById(id)) {
+      editorManager.removePetByIndex(idx);
       updateStatusBar();
+      persistActivePets();
     }
   };
 
@@ -93,6 +107,7 @@ export function activate(context: vscode.ExtensionContext): void {
     if (idx !== -1) {
       editorManager.setPetSizeByIndex(idx, size);
     }
+    persistActivePets();
   };
 
   const webviewRenderer = new WebviewRenderer(
@@ -106,8 +121,8 @@ export function activate(context: vscode.ExtensionContext): void {
       onRemovePet: removePetBoth,
       onClearPets: clearPetsBoth,
       onPetSizeChanged: setPetSizeSingle,
-      onUploadPet: () => {
-        void vscode.commands.executeCommand('shimeji.uploadPet');
+      onUploadPet: (sourceType?: 'folder' | 'zip') => {
+        void vscode.commands.executeCommand('shimeji.uploadPet', sourceType);
       },
     },
     vscode.Uri.file(customPetsDir)
@@ -133,7 +148,16 @@ export function activate(context: vscode.ExtensionContext): void {
 
   applyConfig();
 
-  if (config.get<boolean>('autoSpawn', true)) {
+  const savedPets = context.globalState.get<Array<{ characterId: string; size?: number }>>(
+    SAVED_PETS_KEY
+  );
+  if (Array.isArray(savedPets)) {
+    for (const saved of savedPets) {
+      if (saved && typeof saved.characterId === 'string') {
+        addPetBoth(saved.characterId, saved.size, false);
+      }
+    }
+  } else if (config.get<boolean>('autoSpawn', true)) {
     const defaultChar = config.get<string>('defaultCharacter', 'mochi-cat');
     addPetBoth(defaultChar);
   }
@@ -210,32 +234,45 @@ export function activate(context: vscode.ExtensionContext): void {
       const current = cfg.get<boolean>('enabled', true);
       await cfg.update('enabled', !current, vscode.ConfigurationTarget.Global);
     }),
-    vscode.commands.registerCommand('shimeji.uploadPet', async () => {
-      const sourceChoice = await vscode.window.showQuickPick(
-        [
-          {
-            label: '$(folder) Select Pet Folder',
-            description: 'Folder with shime*.png/.webp sprites or manifest.json',
-            sourceType: 'folder' as const,
-          },
-          {
-            label: '$(file-zip) Select .zip Archive',
-            description: 'Zipped Shimeji pet pack',
-            sourceType: 'zip' as const,
-          },
-        ],
-        { placeHolder: 'How would you like to upload your local Shimeji pet?' }
-      );
-      if (!sourceChoice) {
-        return;
+    vscode.commands.registerCommand('shimeji.uploadPet', async (preselectedType?: 'folder' | 'zip') => {
+      let chosenType: 'folder' | 'zip' | undefined = preselectedType;
+      if (!chosenType) {
+        const sourceChoice = await vscode.window.showQuickPick(
+          [
+            {
+              label: '$(folder) Select Pet Folder',
+              description: 'Folder with shime*.png/.webp sprites or manifest.json',
+              sourceType: 'folder' as const,
+            },
+            {
+              label: '$(file-zip) Select .zip Archive',
+              description: 'Zipped Shimeji pet pack',
+              sourceType: 'zip' as const,
+            },
+            {
+              label: '$(globe) Browse Pets on shimeji.org',
+              description: 'Open https://shimeji.org/ to download characters & mascots',
+              sourceType: 'web' as const,
+            },
+          ],
+          { placeHolder: 'Upload a local Shimeji pet (or browse shimeji.org)' }
+        );
+        if (!sourceChoice) {
+          return;
+        }
+        if (sourceChoice.sourceType === 'web') {
+          await vscode.env.openExternal(vscode.Uri.parse('https://shimeji.org/'));
+          return;
+        }
+        chosenType = sourceChoice.sourceType;
       }
 
       const selected = await vscode.window.showOpenDialog({
         canSelectMany: false,
-        canSelectFolders: sourceChoice.sourceType === 'folder',
-        canSelectFiles: sourceChoice.sourceType === 'zip',
-        filters: sourceChoice.sourceType === 'zip' ? { 'Zip Archives': ['zip'] } : undefined,
-        openLabel: sourceChoice.sourceType === 'folder' ? 'Upload Pet Folder' : 'Upload Pet .zip',
+        canSelectFolders: chosenType === 'folder',
+        canSelectFiles: chosenType === 'zip',
+        filters: chosenType === 'zip' ? { 'Zip Archives': ['zip'] } : undefined,
+        openLabel: chosenType === 'folder' ? 'Upload Pet Folder' : 'Upload Pet .zip',
       });
       if (!selected || selected.length === 0) {
         return;
@@ -243,12 +280,12 @@ export function activate(context: vscode.ExtensionContext): void {
 
       const pickedPath = selected[0].fsPath;
       const manifestName =
-        sourceChoice.sourceType === 'zip'
+        chosenType === 'zip'
           ? readPetNameFromZip(pickedPath)
           : readPetNameFromDirectory(pickedPath);
       const defaultName =
         manifestName ??
-        (sourceChoice.sourceType === 'zip'
+        (chosenType === 'zip'
           ? path.basename(pickedPath, path.extname(pickedPath))
           : path.basename(pickedPath));
       const customName = await vscode.window.showInputBox({
@@ -262,7 +299,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
       try {
         const imported =
-          sourceChoice.sourceType === 'zip'
+          chosenType === 'zip'
             ? importLocalPetFromZip(pickedPath, customPetsDir, customName)
             : importLocalPetFromDirectory(pickedPath, customPetsDir, customName);
         manifestSets.set(imported.config.id, imported.manifestSet);

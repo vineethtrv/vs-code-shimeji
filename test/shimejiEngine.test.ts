@@ -324,3 +324,25 @@ test('localPetImporter imports sequence manifest.json + animation.json folder an
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test('shimeji manager exports and restores active pets with individual sizes', () => {
+  const manager1 = new ShimejiManager(64, { width: 500, height: 400 });
+  const cat = manager1.addPet('mochi-cat', 48);
+  const ghost = manager1.addPet('chibi-ghost', 96);
+  manager1.setPetSize(cat.id, 52);
+  assert.equal(ghost.width, 96);
+
+  const saved = manager1.getSavedStates();
+  assert.deepEqual(saved, [
+    { characterId: 'mochi-cat', size: 52 },
+    { characterId: 'chibi-ghost', size: 96 },
+  ]);
+
+  const manager2 = new ShimejiManager(64, { width: 500, height: 400 });
+  for (const item of saved) {
+    manager2.addPet(item.characterId, item.size);
+  }
+  assert.deepEqual(manager2.getSavedStates(), saved);
+  assert.equal(manager2.removePetByIndex(0), true);
+  assert.deepEqual(manager2.getSavedStates(), [{ characterId: 'chibi-ghost', size: 96 }]);
+});
