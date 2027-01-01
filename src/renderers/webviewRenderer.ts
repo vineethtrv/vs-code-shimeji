@@ -1,4 +1,5 @@
 import * as crypto from 'crypto';
+import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { ManifestSpriteSet } from '../characters/manifestLoader';
 import { getAllCharacters } from '../characters/registry';
@@ -108,13 +109,20 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       }
     });
 
+    webviewView.onDidChangeVisibility(() => {
+      if (webviewView.visible) {
+        this.notifyCharactersUpdated();
+        this.render(this.manager.getSnapshots());
+      }
+    });
+
     webviewView.onDidDispose(() => {
       this.view = undefined;
     });
   }
 
   public render(snapshots: ShimejiSnapshot[]): void {
-    if (!this.view) {
+    if (!this.view || !this.view.visible) {
       return;
     }
     const payload = this.enabled
@@ -162,7 +170,12 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     const characters = getAllCharacters();
     const sprites: Record<string, string> = {};
     for (const [key, filePath] of this.spritePaths.entries()) {
-      sprites[key] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
+      try {
+        const svg = fs.readFileSync(filePath);
+        sprites[key] = 'data:image/svg+xml;base64,' + svg.toString('base64');
+      } catch {
+        sprites[key] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
+      }
     }
     for (const [charId, manifestSet] of this.manifestSets.entries()) {
       for (const [spriteId, filePath] of manifestSet.getAllSpriteEntries().entries()) {
@@ -562,6 +575,9 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       const msg = event.data;
       if (msg.type === 'charactersUpdated') {
         Object.assign(sprites, msg.sprites || {});
+        for (const el of petElements.values()) {
+          el.dataset.spriteKey = '';
+        }
         const prev = msg.selectedCharacterId || charSelect.value;
         charSelect.innerHTML = '';
         for (const c of msg.characters || []) {
@@ -585,6 +601,9 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
           el = document.createElement('img');
           el.className = 'pet';
           el.draggable = false;
+          el.addEventListener('error', () => {
+            el.dataset.spriteKey = '';
+          });
           el.addEventListener('pointerdown', (e) => {
             if (e.button !== 0) return;
             e.preventDefault();
@@ -610,7 +629,8 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
 
         const key = pet.spriteKey || (pet.characterId + ':' + pet.state + ':' + pet.facing);
         const src = sprites[key];
-        if (src && el.dataset.spriteKey !== key) {
+        const isBroken = el.complete && el.naturalWidth === 0 && Boolean(el.getAttribute('src'));
+        if (src && (el.dataset.spriteKey !== key || isBroken)) {
           el.src = src;
           el.dataset.spriteKey = key;
         }

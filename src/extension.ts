@@ -130,7 +130,9 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     editorRenderer,
-    vscode.window.registerWebviewViewProvider(WebviewRenderer.viewType, webviewRenderer)
+    vscode.window.registerWebviewViewProvider(WebviewRenderer.viewType, webviewRenderer, {
+      webviewOptions: { retainContextWhenHidden: true },
+    })
   );
 
   const applyConfig = () => {

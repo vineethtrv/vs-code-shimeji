@@ -2,19 +2,39 @@
 
 Adorable autonomous Shimeji pets that walk, crawl, climb walls and ceilings, jump, sit, and nap inside your VS Code editor and the interactive Shimeji Playground.
 
-## Features
+## Features & Demos
 
-- **Two Render Modes**:
-  - **Shimeji Playground** (Activity Bar panel): interactive stage where you can drag & throw pets, resize individual pets, and trigger actions via right-click context menu.
-  - **Editor Mode**: renders pets directly inside your active text editor viewport.
-- **Built-in Characters**:
-  - **Mochi Cat** (`mochi-cat`)
-  - **Chibi Ghost** (`chibi-ghost`)
-  - **Code Bunny** (`code-bunny`)
-- **Upload Local Shimeji Pets** (Folder or `.zip`):
-  - Click **📤 Upload** in the Shimeji Playground toolbar or run **Shimeji: Upload Local Pet (Folder or .zip)**.
-  - Supports `manifest.json` + `animation.json` sequence packs, `shimeji.org` `manifest.json` packs, and classic Shimeji-ee `shime1`–`shime46` sprite folders (`.png`, `.webp`, `.gif`, `.jpg`).
-  - Uploaded pets are persisted across VS Code restarts.
+### 1. Add Pets & Interact in the Shimeji Playground
+
+Open the **Shimeji Pets** panel from the Activity Bar, choose a built-in character (**Mochi Cat**, **Chibi Ghost**, or **Code Bunny**) or any uploaded pet from the dropdown, and click **+ Add**. You can grab, drag, and throw pets around the Playground stage.
+
+![Add pets and interact in the Shimeji Playground](media/Doc/add-pet.gif)
+
+### 2. Watch Pets in Your Text Editor
+
+Pets also roam directly inside your active text editor viewport while you code. You can switch where pets appear using the `shimeji.renderMode` setting (`both`, `editor`, or `panel`).
+
+![Shimeji pets walking and climbing in the VS Code editor](media/Doc/editor.gif)
+
+### 3. Right-Click Context Menu & Controls
+
+Right-click any pet in the Shimeji Playground to open its context menu:
+- **Resize** the individual pet (`20px` – `128px` slider)
+- **Trigger actions**: Go to Left / Right, Creep Left / Right, Jump, Idle, Sit, Stand
+- **Clone** or **Remove** the pet
+
+Active pets and their individual sizes are automatically restored when you restart VS Code.
+
+![Pet right-click context menu options](media/Doc/contextMenu.gif)
+
+### 4. Upload Custom Characters from shimeji.org
+
+Click **📤 Upload** in the Shimeji Playground toolbar to open the upload guide popup:
+1. Visit **[https://shimeji.org/](https://shimeji.org/)** (linked directly in the popup) and pick any character or mascot.
+2. Download the character's **`.zip`** archive (or extract its **folder**).
+3. Click **📁 Folder** or **🗜️ .zip** in the popup to import it — supports `manifest.json` + `animation.json` sequence packs, `shimeji.org` `manifest.json` packs, and classic Shimeji-ee `shime1`–`shime46` sprite folders (`.png`, `.webp`, `.gif`, `.jpg`).
+
+![Upload custom Shimeji pets popup and shimeji.org guide](media/Doc/upload.gif)
 
 ## Commands
 
@@ -36,7 +56,7 @@ Adorable autonomous Shimeji pets that walk, crawl, climb walls and ceilings, jum
 - `shimeji.renderMode`: Where pets appear — `both`, `editor`, or `panel` (`both`).
 - `shimeji.defaultCharacter`: Default character spawned on startup (`mochi-cat`).
 - `shimeji.initialSize`: Initial pet size in pixels, `20`–`128` (`64`).
-- `shimeji.autoSpawn`: Automatically spawn the default pet on startup (`true`).
+- `shimeji.autoSpawn`: Automatically spawn the default pet on first startup (`true`).
 - `shimeji.editorFps`: Editor Mode decoration refresh rate, `6`–`30` (`30`).
 - `shimeji.editorWidth` / `shimeji.editorHeight`: Playable bounds in pixels for Editor Mode (`920` × `560`).
 
