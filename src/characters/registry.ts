@@ -290,10 +290,32 @@ export const CHARACTER_REGISTRY: Record<string, CharacterConfig> = {
   },
 };
 
+const CUSTOM_CHARACTERS = new Map<string, CharacterConfig>();
+
+export function registerCustomCharacter(config: CharacterConfig): void {
+  CUSTOM_CHARACTERS.set(config.id, config);
+}
+
+export function unregisterCustomCharacter(characterId: string): void {
+  CUSTOM_CHARACTERS.delete(characterId);
+}
+
+export function isCustomCharacter(characterId: string): boolean {
+  return CUSTOM_CHARACTERS.has(characterId);
+}
+
+export function getCustomCharacters(): CharacterConfig[] {
+  return Array.from(CUSTOM_CHARACTERS.values());
+}
+
 export function getCharacter(characterId: string): CharacterConfig {
-  return CHARACTER_REGISTRY[characterId] ?? CHARACTER_REGISTRY['mochi-cat'];
+  return (
+    CHARACTER_REGISTRY[characterId] ??
+    CUSTOM_CHARACTERS.get(characterId) ??
+    CHARACTER_REGISTRY['mochi-cat']
+  );
 }
 
 export function getAllCharacters(): CharacterConfig[] {
-  return Object.values(CHARACTER_REGISTRY);
+  return [...Object.values(CHARACTER_REGISTRY), ...CUSTOM_CHARACTERS.values()];
 }

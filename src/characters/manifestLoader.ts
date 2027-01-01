@@ -42,12 +42,16 @@ export class ManifestSpriteSet {
 
   constructor(private readonly baseDir: string) {
     const raw = fs.readFileSync(path.join(baseDir, 'manifest.json'), 'utf8');
-    const manifest = JSON.parse(raw) as ShimejiManifest;
-    this.intrinsicSize = manifest.sprites[0]?.width ?? 512;
-    for (const s of manifest.sprites) {
-      this.spriteById.set(s.id, path.join(baseDir, s.originalPath));
+    const manifest = JSON.parse(raw) as Partial<ShimejiManifest>;
+    const sprites = Array.isArray(manifest.sprites) ? manifest.sprites : [];
+    this.intrinsicSize = sprites[0]?.width ?? 512;
+    for (const s of sprites) {
+      if (s && typeof s.id === 'string' && typeof s.originalPath === 'string') {
+        this.spriteById.set(s.id, path.join(baseDir, s.originalPath));
+      }
     }
-    this.animations = manifest.animations;
+    this.animations =
+      manifest.animations && typeof manifest.animations === 'object' ? manifest.animations : {};
   }
 
   public getIntrinsicSize(): number {
@@ -116,11 +120,13 @@ export class ManifestSpriteSet {
       case 'crawl':
         return this.animations[`creep_${dir}`]
           ? `creep_${dir}`
-          : this.animations['motion_1']
-            ? 'motion_1'
-            : this.animations['custom_move']
-              ? 'custom_move'
-              : `walk_${dir}`;
+          : this.animations[`crawl_${dir}`]
+            ? `crawl_${dir}`
+            : this.animations['motion_1']
+              ? 'motion_1'
+              : this.animations['custom_move']
+                ? 'custom_move'
+                : `walk_${dir}`;
       case 'climb_wall':
         return `climb_${dir}`;
       case 'climb_ceiling':
@@ -144,7 +150,9 @@ export class ManifestSpriteSet {
               ? 'eat'
               : this.animations[`sit_${dir}`]
                 ? `sit_${dir}`
-                : 'stand';
+                : this.animations['sit']
+                  ? 'sit'
+                  : 'stand';
       case 'sleep':
         return this.animations[`sprawl_${dir}`]
           ? `sprawl_${dir}`
@@ -154,7 +162,9 @@ export class ManifestSpriteSet {
               ? 'motion_2'
               : this.animations['custom_move_2']
                 ? 'custom_move_2'
-                : 'stand';
+                : this.animations['sleep']
+                  ? 'sleep'
+                  : 'stand';
       case 'idle':
       default:
         return this.animations[`wink_${dir}`]

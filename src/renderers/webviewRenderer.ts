@@ -26,7 +26,9 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       onRemovePet: (id: string) => void;
       onClearPets: () => void;
       onPetSizeChanged: (id: string, size: number) => void;
-    }
+      onUploadPet: () => void;
+    },
+    private readonly customPetsRoot?: vscode.Uri
   ) {}
 
   public setEnabled(enabled: boolean): void {
@@ -38,9 +40,13 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
 
   public resolveWebviewView(webviewView: vscode.WebviewView): void {
     this.view = webviewView;
+    const localRoots = [vscode.Uri.joinPath(this.extensionUri, 'media')];
+    if (this.customPetsRoot) {
+      localRoots.push(this.customPetsRoot);
+    }
     webviewView.webview.options = {
       enableScripts: true,
-      localResourceRoots: [vscode.Uri.joinPath(this.extensionUri, 'media')],
+      localResourceRoots: localRoots,
     };
 
     webviewView.webview.html = this.getHtml(webviewView.webview);
@@ -91,6 +97,9 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
             this.callbacks.onRemovePet(msg.id);
           }
           break;
+        case 'uploadPet':
+          this.callbacks.onUploadPet();
+          break;
       }
     });
 
@@ -128,19 +137,39 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     });
   }
 
-  private getHtml(webview: vscode.Webview): string {
-    const nonce = crypto.randomBytes(16).toString('hex');
-    const characters = getAllCharacters();
+  public notifyCharactersUpdated(selectedCharacterId?: string): void {
+    if (!this.view) {
+      return;
+    }
+    const { characters, sprites } = this.buildCharacterPayload(this.view.webview);
+    void this.view.webview.postMessage({
+      type: 'charactersUpdated',
+      characters: characters.map((c) => ({ id: c.id, name: c.name })),
+      sprites,
+      selectedCharacterId,
+    });
+  }
 
-    const spriteUriMap: Record<string, string> = {};
+  private buildCharacterPayload(webview: vscode.Webview): {
+    characters: ReturnType<typeof getAllCharacters>;
+    sprites: Record<string, string>;
+  } {
+    const characters = getAllCharacters();
+    const sprites: Record<string, string> = {};
     for (const [key, filePath] of this.spritePaths.entries()) {
-      spriteUriMap[key] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
+      sprites[key] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
     }
     for (const [charId, manifestSet] of this.manifestSets.entries()) {
       for (const [spriteId, filePath] of manifestSet.getAllSpriteEntries().entries()) {
-        spriteUriMap[charId + ':' + spriteId] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
+        sprites[charId + ':' + spriteId] = webview.asWebviewUri(vscode.Uri.file(filePath)).toString();
       }
     }
+    return { characters, sprites };
+  }
+
+  private getHtml(webview: vscode.Webview): string {
+    const nonce = crypto.randomBytes(16).toString('hex');
+    const { characters, sprites: spriteUriMap } = this.buildCharacterPayload(webview);
 
     const optionsHtml = characters
       .map((c) => `<option value="${c.id}">${c.name}</option>`)
@@ -273,6 +302,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
   <div class="toolbar">
     <select id="charSelect" title="Choose Shimeji character">${optionsHtml}</select>
     <button id="addBtn" class="primary">+ Add</button>
+    <button id="uploadBtn" title="Upload local Shimeji pet (Folder or .zip)">📤 Upload</button>
     <button id="clearBtn">Clear</button>
   </div>
   <div id="stage"></div>
@@ -301,6 +331,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     const stage = document.getElementById('stage');
     const charSelect = document.getElementById('charSelect');
     const addBtn = document.getElementById('addBtn');
+    const uploadBtn = document.getElementById('uploadBtn');
     const clearBtn = document.getElementById('clearBtn');
     const contextMenu = document.getElementById('contextMenu');
     const ctxSizeSlider = document.getElementById('ctxSizeSlider');
@@ -375,6 +406,10 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       vscode.postMessage({ type: 'addPet', characterId: charSelect.value });
     });
 
+    uploadBtn.addEventListener('click', () => {
+      vscode.postMessage({ type: 'uploadPet' });
+    });
+
     clearBtn.addEventListener('click', () => {
       vscode.postMessage({ type: 'clearPets' });
     });
@@ -400,6 +435,21 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
 
     window.addEventListener('message', (event) => {
       const msg = event.data;
+      if (msg.type === 'charactersUpdated') {
+        Object.assign(sprites, msg.sprites || {});
+        const prev = msg.selectedCharacterId || charSelect.value;
+        charSelect.innerHTML = '';
+        for (const c of msg.characters || []) {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name;
+          charSelect.appendChild(opt);
+        }
+        if (prev) {
+          charSelect.value = prev;
+        }
+        return;
+      }
       if (msg.type !== 'frame') return;
 
       const activeIds = new Set();

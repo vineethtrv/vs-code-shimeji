@@ -1,7 +1,15 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
+import {
+  deleteCustomPet,
+  importLocalPetFromDirectory,
+  importLocalPetFromZip,
+  loadSavedCustomPets,
+  readPetNameFromDirectory,
+  readPetNameFromZip,
+} from './characters/localPetImporter';
 import { ManifestSpriteSet } from './characters/manifestLoader';
-import { getAllCharacters } from './characters/registry';
+import { getAllCharacters, getCustomCharacters } from './characters/registry';
 import { ensureSpriteAssets } from './characters/spriteGenerator';
 import { ShimejiManager } from './engine/shimejiManager';
 import { EditorRenderer } from './renderers/editorRenderer';
@@ -33,6 +41,11 @@ export function activate(context: vscode.ExtensionContext): void {
   manifestSets.set('nezuko', new ManifestSpriteSet(nezukoDir));
   const sonicDir = path.join(context.extensionPath, 'media', 'characters', 'sonic');
   manifestSets.set('sonic', new ManifestSpriteSet(sonicDir));
+
+  const customPetsDir = path.join(context.globalStorageUri.fsPath, 'custom-pets');
+  for (const saved of loadSavedCustomPets(customPetsDir)) {
+    manifestSets.set(saved.config.id, saved.manifestSet);
+  }
 
   const config = vscode.workspace.getConfiguration('shimeji');
   const initialSize = config.get<number>('initialSize', 64);
@@ -111,7 +124,11 @@ export function activate(context: vscode.ExtensionContext): void {
       onRemovePet: removePetBoth,
       onClearPets: clearPetsBoth,
       onPetSizeChanged: setPetSizeSingle,
-    }
+      onUploadPet: () => {
+        void vscode.commands.executeCommand('shimeji.uploadPet');
+      },
+    },
+    vscode.Uri.file(customPetsDir)
   );
 
   context.subscriptions.push(
@@ -211,13 +228,99 @@ export function activate(context: vscode.ExtensionContext): void {
       const current = cfg.get<boolean>('enabled', true);
       await cfg.update('enabled', !current, vscode.ConfigurationTarget.Global);
     }),
+    vscode.commands.registerCommand('shimeji.uploadPet', async () => {
+      const sourceChoice = await vscode.window.showQuickPick(
+        [
+          {
+            label: '$(folder) Select Pet Folder',
+            description: 'Folder with shime*.png/.webp sprites or manifest.json',
+            sourceType: 'folder' as const,
+          },
+          {
+            label: '$(file-zip) Select .zip Archive',
+            description: 'Zipped Shimeji pet pack',
+            sourceType: 'zip' as const,
+          },
+        ],
+        { placeHolder: 'How would you like to upload your local Shimeji pet?' }
+      );
+      if (!sourceChoice) {
+        return;
+      }
+
+      const selected = await vscode.window.showOpenDialog({
+        canSelectMany: false,
+        canSelectFolders: sourceChoice.sourceType === 'folder',
+        canSelectFiles: sourceChoice.sourceType === 'zip',
+        filters: sourceChoice.sourceType === 'zip' ? { 'Zip Archives': ['zip'] } : undefined,
+        openLabel: sourceChoice.sourceType === 'folder' ? 'Upload Pet Folder' : 'Upload Pet .zip',
+      });
+      if (!selected || selected.length === 0) {
+        return;
+      }
+
+      const pickedPath = selected[0].fsPath;
+      const manifestName =
+        sourceChoice.sourceType === 'zip'
+          ? readPetNameFromZip(pickedPath)
+          : readPetNameFromDirectory(pickedPath);
+      const defaultName =
+        manifestName ??
+        (sourceChoice.sourceType === 'zip'
+          ? path.basename(pickedPath, path.extname(pickedPath))
+          : path.basename(pickedPath));
+      const customName = await vscode.window.showInputBox({
+        prompt: 'Name for this Shimeji pet',
+        value: defaultName,
+        validateInput: (val) => (val.trim().length === 0 ? 'Please enter a name' : undefined),
+      });
+      if (customName === undefined) {
+        return;
+      }
+
+      try {
+        const imported =
+          sourceChoice.sourceType === 'zip'
+            ? importLocalPetFromZip(pickedPath, customPetsDir, customName)
+            : importLocalPetFromDirectory(pickedPath, customPetsDir, customName);
+        manifestSets.set(imported.config.id, imported.manifestSet);
+        webviewRenderer.notifyCharactersUpdated(imported.config.id);
+        addPetBoth(imported.config.id);
+        void vscode.window.showInformationMessage(
+          `Uploaded "${imported.config.name}" (${imported.manifestSet.getAllSpriteEntries().size} sprites)!`
+        );
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        void vscode.window.showErrorMessage(`Failed to upload Shimeji pet: ${message}`);
+      }
+    }),
+    vscode.commands.registerCommand('shimeji.removeCustomPet', async () => {
+      const customChars = getCustomCharacters();
+      if (customChars.length === 0) {
+        void vscode.window.showInformationMessage('No uploaded custom pets found.');
+        return;
+      }
+      const picked = await vscode.window.showQuickPick(
+        customChars.map((c) => ({ label: c.name, description: c.tagline, id: c.id })),
+        { placeHolder: 'Select an uploaded pet to delete' }
+      );
+      if (!picked) {
+        return;
+      }
+      deleteCustomPet(customPetsDir, picked.id);
+      manifestSets.delete(picked.id);
+      webviewRenderer.notifyCharactersUpdated();
+      void vscode.window.showInformationMessage(`Deleted "${picked.label}".`);
+    }),
     vscode.commands.registerCommand('shimeji.quickMenu', async () => {
       const action = await vscode.window.showQuickPick(
         [
           { label: '$(add) Add Shimeji Pet', command: 'shimeji.addPet' },
+          { label: '$(cloud-upload) Upload Local Pet (Folder or .zip)', command: 'shimeji.uploadPet' },
           { label: '$(symbol-ruler) Change Shimeji Size', command: 'shimeji.changeSize' },
           { label: '$(remove) Remove Last Pet', command: 'shimeji.removeLastPet' },
           { label: '$(trash) Clear All Pets', command: 'shimeji.clearPets' },
+          { label: '$(trash) Delete Uploaded Pet', command: 'shimeji.removeCustomPet' },
           { label: '$(eye) Toggle Enable / Disable', command: 'shimeji.toggleEnabled' },
         ],
         { placeHolder: `Cute Shimeji Pets (${panelManager.getCount()} active)` }

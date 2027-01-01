@@ -1,8 +1,19 @@
 import assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import test from 'node:test';
+import * as zlib from 'node:zlib';
+import {
+  deleteCustomPet,
+  importLocalPetFromDirectory,
+  importLocalPetFromZip,
+  loadSavedCustomPets,
+  readPetNameFromDirectory,
+  readPetNameFromZip,
+} from '../src/characters/localPetImporter.ts';
 import { ManifestSpriteSet } from '../src/characters/manifestLoader.ts';
-import { getAllCharacters, getCharacter } from '../src/characters/registry.ts';
+import { getAllCharacters, getCharacter, isCustomCharacter } from '../src/characters/registry.ts';
 import { buildCharacterSvg } from '../src/characters/spriteGenerator.ts';
 import { ShimejiInstance } from '../src/engine/shimejiInstance.ts';
 import { ShimejiManager } from '../src/engine/shimejiManager.ts';
@@ -132,6 +143,68 @@ test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () =>
   assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
 });
 
+
+
+test('localPetImporter falls back to sprite scan when manifest.json has no sprites array', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-nonmanifest-'));
+  try {
+    const srcDir = path.join(tmpRoot, 'ext-pack');
+    const imgDir = path.join(srcDir, 'nested', 'frames');
+    const storageDir = path.join(tmpRoot, 'storage');
+    fs.mkdirSync(imgDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(srcDir, 'manifest.json'),
+      JSON.stringify({ manifest_version: 3, name: 'Some Extension' })
+    );
+    fs.writeFileSync(path.join(imgDir, 'shime1.png'), createFakePng(128, 128));
+
+    const imported = importLocalPetFromDirectory(srcDir, storageDir, 'Ext Pet');
+    assert.equal(imported.config.name, 'Ext Pet');
+    assert.equal(imported.manifestSet.getAllSpriteEntries().size, 1);
+    assert.ok(imported.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('shime1.png'));
+
+    deleteCustomPet(storageDir, imported.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('localPetImporter imports example-download/shimeji-pet folder and zip using manifest.json name and animation.json', () => {
+  const exampleDir = path.join(process.cwd(), 'example-download', 'shimeji-pet');
+  const exampleZip = path.join(process.cwd(), 'example-download', 'shimeji-pet.zip');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-example-test-'));
+
+  try {
+    const storageDir = path.join(tmpRoot, 'storage');
+
+    assert.equal(readPetNameFromDirectory(exampleDir), 'Pierrot');
+    assert.equal(readPetNameFromZip(exampleZip), 'Pierrot');
+
+    const fromFolder = importLocalPetFromDirectory(exampleDir, storageDir);
+    assert.equal(fromFolder.config.name, 'Pierrot');
+    assert.equal(fromFolder.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromFolder.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromFolder.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('crawl', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+    assert.ok(fromFolder.manifestSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('drag', 'left', 0)?.filePath.endsWith('.webp'));
+
+    const fromZip = importLocalPetFromZip(exampleZip, storageDir);
+    assert.equal(fromZip.config.name, 'Pierrot');
+    assert.equal(fromZip.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromZip.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromZip.manifestSet.resolveFrame('walk', 'right', 0)?.flipX);
+
+    deleteCustomPet(storageDir, fromFolder.config.id);
+    deleteCustomPet(storageDir, fromZip.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
 test('manifest sprite loader resolves 46-sprite Spider-Man animations from shimeji.org/u/8lvnztxu', () => {
   const spideyDir = path.join(process.cwd(), 'media', 'characters', 'spiderman');
   const set = new ManifestSpriteSet(spideyDir);
@@ -171,6 +244,68 @@ test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () =>
   assert.equal(sonicSet.getIntrinsicSize(), 128);
   assert.ok(sonicSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
   assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+});
+
+
+
+test('localPetImporter falls back to sprite scan when manifest.json has no sprites array', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-nonmanifest-'));
+  try {
+    const srcDir = path.join(tmpRoot, 'ext-pack');
+    const imgDir = path.join(srcDir, 'nested', 'frames');
+    const storageDir = path.join(tmpRoot, 'storage');
+    fs.mkdirSync(imgDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(srcDir, 'manifest.json'),
+      JSON.stringify({ manifest_version: 3, name: 'Some Extension' })
+    );
+    fs.writeFileSync(path.join(imgDir, 'shime1.png'), createFakePng(128, 128));
+
+    const imported = importLocalPetFromDirectory(srcDir, storageDir, 'Ext Pet');
+    assert.equal(imported.config.name, 'Ext Pet');
+    assert.equal(imported.manifestSet.getAllSpriteEntries().size, 1);
+    assert.ok(imported.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('shime1.png'));
+
+    deleteCustomPet(storageDir, imported.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('localPetImporter imports example-download/shimeji-pet folder and zip using manifest.json name and animation.json', () => {
+  const exampleDir = path.join(process.cwd(), 'example-download', 'shimeji-pet');
+  const exampleZip = path.join(process.cwd(), 'example-download', 'shimeji-pet.zip');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-example-test-'));
+
+  try {
+    const storageDir = path.join(tmpRoot, 'storage');
+
+    assert.equal(readPetNameFromDirectory(exampleDir), 'Pierrot');
+    assert.equal(readPetNameFromZip(exampleZip), 'Pierrot');
+
+    const fromFolder = importLocalPetFromDirectory(exampleDir, storageDir);
+    assert.equal(fromFolder.config.name, 'Pierrot');
+    assert.equal(fromFolder.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromFolder.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromFolder.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('crawl', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+    assert.ok(fromFolder.manifestSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('drag', 'left', 0)?.filePath.endsWith('.webp'));
+
+    const fromZip = importLocalPetFromZip(exampleZip, storageDir);
+    assert.equal(fromZip.config.name, 'Pierrot');
+    assert.equal(fromZip.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromZip.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromZip.manifestSet.resolveFrame('walk', 'right', 0)?.flipX);
+
+    deleteCustomPet(storageDir, fromFolder.config.id);
+    deleteCustomPet(storageDir, fromZip.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });
 
 test('manifest sprite loader resolves 71-sprite Puppy animations from shimeji.org/u/6rkkxj1h', () => {
@@ -258,6 +393,68 @@ test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () =>
   assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
 });
 
+
+
+test('localPetImporter falls back to sprite scan when manifest.json has no sprites array', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-nonmanifest-'));
+  try {
+    const srcDir = path.join(tmpRoot, 'ext-pack');
+    const imgDir = path.join(srcDir, 'nested', 'frames');
+    const storageDir = path.join(tmpRoot, 'storage');
+    fs.mkdirSync(imgDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(srcDir, 'manifest.json'),
+      JSON.stringify({ manifest_version: 3, name: 'Some Extension' })
+    );
+    fs.writeFileSync(path.join(imgDir, 'shime1.png'), createFakePng(128, 128));
+
+    const imported = importLocalPetFromDirectory(srcDir, storageDir, 'Ext Pet');
+    assert.equal(imported.config.name, 'Ext Pet');
+    assert.equal(imported.manifestSet.getAllSpriteEntries().size, 1);
+    assert.ok(imported.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('shime1.png'));
+
+    deleteCustomPet(storageDir, imported.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('localPetImporter imports example-download/shimeji-pet folder and zip using manifest.json name and animation.json', () => {
+  const exampleDir = path.join(process.cwd(), 'example-download', 'shimeji-pet');
+  const exampleZip = path.join(process.cwd(), 'example-download', 'shimeji-pet.zip');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-example-test-'));
+
+  try {
+    const storageDir = path.join(tmpRoot, 'storage');
+
+    assert.equal(readPetNameFromDirectory(exampleDir), 'Pierrot');
+    assert.equal(readPetNameFromZip(exampleZip), 'Pierrot');
+
+    const fromFolder = importLocalPetFromDirectory(exampleDir, storageDir);
+    assert.equal(fromFolder.config.name, 'Pierrot');
+    assert.equal(fromFolder.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromFolder.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromFolder.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('crawl', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+    assert.ok(fromFolder.manifestSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('drag', 'left', 0)?.filePath.endsWith('.webp'));
+
+    const fromZip = importLocalPetFromZip(exampleZip, storageDir);
+    assert.equal(fromZip.config.name, 'Pierrot');
+    assert.equal(fromZip.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromZip.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromZip.manifestSet.resolveFrame('walk', 'right', 0)?.flipX);
+
+    deleteCustomPet(storageDir, fromFolder.config.id);
+    deleteCustomPet(storageDir, fromZip.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
 test('shimeji manager supports context menu actions and cloning', () => {
   const manager = new ShimejiManager(48, { width: 400, height: 300 });
   const pet = manager.addPet('mochi-cat');
@@ -328,4 +525,175 @@ test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () =>
   assert.equal(sonicSet.getIntrinsicSize(), 128);
   assert.ok(sonicSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
   assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+});
+
+function createFakePng(width: number, height: number): Buffer {
+  const buf = Buffer.alloc(24);
+  buf.writeUInt32BE(0x89504e47, 0);
+  buf.writeUInt32BE(0x0d0a1a0a, 4);
+  buf.writeUInt32BE(13, 8);
+  buf.write('IHDR', 12, 'ascii');
+  buf.writeUInt32BE(width, 16);
+  buf.writeUInt32BE(height, 20);
+  return buf;
+}
+
+function buildTestZip(entries: Array<{ name: string; data: Buffer; deflate?: boolean }>): Buffer {
+  const localParts: Buffer[] = [];
+  const centralParts: Buffer[] = [];
+  let offset = 0;
+
+  for (const entry of entries) {
+    const nameBuf = Buffer.from(entry.name, 'utf8');
+    const method = entry.deflate ? 8 : 0;
+    const payload = entry.deflate ? zlib.deflateRawSync(entry.data) : entry.data;
+
+    const local = Buffer.alloc(30 + nameBuf.length);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(method, 8);
+    local.writeUInt32LE(payload.length, 18);
+    local.writeUInt32LE(entry.data.length, 22);
+    local.writeUInt16LE(nameBuf.length, 26);
+    nameBuf.copy(local, 30);
+
+    const central = Buffer.alloc(46 + nameBuf.length);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE(20, 4);
+    central.writeUInt16LE(20, 6);
+    central.writeUInt16LE(method, 10);
+    central.writeUInt32LE(payload.length, 20);
+    central.writeUInt32LE(entry.data.length, 24);
+    central.writeUInt16LE(nameBuf.length, 28);
+    central.writeUInt32LE(offset, 42);
+    nameBuf.copy(central, 46);
+
+    localParts.push(local, payload);
+    centralParts.push(central);
+    offset += local.length + payload.length;
+  }
+
+  const centralSize = centralParts.reduce((s, b) => s + b.length, 0);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(centralSize, 12);
+  eocd.writeUInt32LE(offset, 16);
+
+  return Buffer.concat([...localParts, ...centralParts, eocd]);
+}
+
+test('localPetImporter imports classic shimeN folder, persists, and deletes', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-test-'));
+  try {
+    const srcFolder = path.join(tmpRoot, 'my-fox', 'img');
+    const storageDir = path.join(tmpRoot, 'storage');
+    fs.mkdirSync(srcFolder, { recursive: true });
+    for (const n of [1, 2, 3, 4, 11, 12, 22]) {
+      fs.writeFileSync(path.join(srcFolder, `shime${n}.png`), createFakePng(128, 128));
+    }
+
+    const imported = importLocalPetFromDirectory(path.join(tmpRoot, 'my-fox'), storageDir, 'Fox Pet');
+    assert.equal(imported.config.name, 'Fox Pet');
+    assert.equal(isCustomCharacter(imported.config.id), true);
+    assert.equal(getCharacter(imported.config.id).name, 'Fox Pet');
+    assert.equal(imported.manifestSet.getIntrinsicSize(), 128);
+    assert.equal(imported.manifestSet.getAllSpriteEntries().size, 7);
+    assert.ok(imported.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('shime1.png'));
+    assert.ok(imported.manifestSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+
+    const saved = loadSavedCustomPets(storageDir);
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].config.id, imported.config.id);
+
+    assert.equal(deleteCustomPet(storageDir, imported.config.id), true);
+    assert.equal(isCustomCharacter(imported.config.id), false);
+    assert.equal(loadSavedCustomPets(storageDir).length, 0);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('localPetImporter imports compressed .zip archive', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-zip-test-'));
+  try {
+    const storageDir = path.join(tmpRoot, 'storage');
+    const zipPath = path.join(tmpRoot, 'mini-slime.zip');
+    const zipBuf = buildTestZip([
+      { name: 'mini-slime/shime1.png', data: createFakePng(96, 96), deflate: true },
+      { name: 'mini-slime/shime2.png', data: createFakePng(96, 96), deflate: false },
+    ]);
+    fs.writeFileSync(zipPath, zipBuf);
+
+    const imported = importLocalPetFromZip(zipPath, storageDir);
+    assert.equal(imported.config.name, 'mini-slime');
+    assert.equal(imported.manifestSet.getIntrinsicSize(), 96);
+    assert.equal(imported.manifestSet.getAllSpriteEntries().size, 2);
+    assert.ok(imported.manifestSet.resolveFrame('walk', 'right', 0)?.flipX);
+
+    deleteCustomPet(storageDir, imported.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('localPetImporter falls back to sprite scan when manifest.json has no sprites array', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-nonmanifest-'));
+  try {
+    const srcDir = path.join(tmpRoot, 'ext-pack');
+    const imgDir = path.join(srcDir, 'nested', 'frames');
+    const storageDir = path.join(tmpRoot, 'storage');
+    fs.mkdirSync(imgDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(srcDir, 'manifest.json'),
+      JSON.stringify({ manifest_version: 3, name: 'Some Extension' })
+    );
+    fs.writeFileSync(path.join(imgDir, 'shime1.png'), createFakePng(128, 128));
+
+    const imported = importLocalPetFromDirectory(srcDir, storageDir, 'Ext Pet');
+    assert.equal(imported.config.name, 'Ext Pet');
+    assert.equal(imported.manifestSet.getAllSpriteEntries().size, 1);
+    assert.ok(imported.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('shime1.png'));
+
+    deleteCustomPet(storageDir, imported.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('localPetImporter imports example-download/shimeji-pet folder and zip using manifest.json name and animation.json', () => {
+  const exampleDir = path.join(process.cwd(), 'example-download', 'shimeji-pet');
+  const exampleZip = path.join(process.cwd(), 'example-download', 'shimeji-pet.zip');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-example-test-'));
+
+  try {
+    const storageDir = path.join(tmpRoot, 'storage');
+
+    assert.equal(readPetNameFromDirectory(exampleDir), 'Pierrot');
+    assert.equal(readPetNameFromZip(exampleZip), 'Pierrot');
+
+    const fromFolder = importLocalPetFromDirectory(exampleDir, storageDir);
+    assert.equal(fromFolder.config.name, 'Pierrot');
+    assert.equal(fromFolder.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromFolder.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromFolder.manifestSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('crawl', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+    assert.ok(fromFolder.manifestSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+    assert.ok(fromFolder.manifestSet.resolveFrame('drag', 'left', 0)?.filePath.endsWith('.webp'));
+
+    const fromZip = importLocalPetFromZip(exampleZip, storageDir);
+    assert.equal(fromZip.config.name, 'Pierrot');
+    assert.equal(fromZip.manifestSet.getIntrinsicSize(), 512);
+    assert.equal(fromZip.manifestSet.getAllSpriteEntries().size, 230);
+    assert.ok(fromZip.manifestSet.resolveFrame('walk', 'right', 0)?.flipX);
+
+    deleteCustomPet(storageDir, fromFolder.config.id);
+    deleteCustomPet(storageDir, fromZip.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });

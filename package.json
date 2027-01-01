@@ -61,6 +61,14 @@
       {
         "command": "shimeji.quickMenu",
         "title": "Shimeji: Open Pet Menu"
+      },
+      {
+        "command": "shimeji.uploadPet",
+        "title": "Shimeji: Upload Local Pet (Folder or .zip)"
+      },
+      {
+        "command": "shimeji.removeCustomPet",
+        "title": "Shimeji: Delete Uploaded Pet"
       }
     ],
     "configuration": {
