@@ -27,7 +27,7 @@ export function activate(context: vscode.ExtensionContext): void {
   manifestSets.set('pikachu', new ManifestSpriteSet(pikachuDir));
 
   const config = vscode.workspace.getConfiguration('shimeji');
-  const initialSize = config.get<number>('size', 64);
+  const initialSize = config.get<number>('initialSize', 64);
   const panelManager = new ShimejiManager(initialSize);
   const editorManager = new ShimejiManager(initialSize);
 
@@ -115,11 +115,9 @@ export function activate(context: vscode.ExtensionContext): void {
     const cfg = vscode.workspace.getConfiguration('shimeji');
     const enabled = cfg.get<boolean>('enabled', true);
     const renderMode = cfg.get<RenderMode>('renderMode', 'both');
-    const size = cfg.get<number>('size', 64);
     const editorWidth = cfg.get<number>('editorWidth', 920);
     const editorHeight = cfg.get<number>('editorHeight', 560);
 
-    setSizeBoth(size);
     editorRenderer.setBounds(editorWidth, editorHeight);
     editorRenderer.setEnabled(enabled && (renderMode === 'both' || renderMode === 'editor'));
     webviewRenderer.setEnabled(enabled && (renderMode === 'both' || renderMode === 'panel'));
@@ -191,7 +189,7 @@ export function activate(context: vscode.ExtensionContext): void {
         setSizeBoth(picked.size);
         await vscode.workspace
           .getConfiguration('shimeji')
-          .update('size', picked.size, vscode.ConfigurationTarget.Global);
+          .update('initialSize', picked.size, vscode.ConfigurationTarget.Global);
       }
     }),
     vscode.commands.registerCommand('shimeji.removeLastPet', () => {

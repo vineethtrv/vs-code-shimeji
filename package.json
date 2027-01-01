@@ -95,12 +95,12 @@
           "default": "mochi-cat",
           "description": "Default Shimeji character spawned on startup."
         },
-        "shimeji.size": {
+        "shimeji.initialSize": {
           "type": "number",
           "default": 64,
           "minimum": 20,
           "maximum": 128,
-          "description": "Size of Shimeji characters in pixels (20 to 128) for both Editor and Panel."
+          "description": "Initial size of newly spawned Shimeji characters in pixels (20 to 128)."
         },
         "shimeji.autoSpawn": {
           "type": "boolean",
