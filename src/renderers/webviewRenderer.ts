@@ -25,7 +25,7 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       onClonePet: (id: string) => void;
       onRemovePet: (id: string) => void;
       onClearPets: () => void;
-      onSizeChanged: (size: number) => void;
+      onPetSizeChanged: (id: string, size: number) => void;
     }
   ) {}
 
@@ -60,16 +60,9 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
         case 'clearPets':
           this.callbacks.onClearPets();
           break;
-        case 'setSize':
-          if (typeof msg.size === 'number') {
-            this.callbacks.onSizeChanged(msg.size);
-          }
-          break;
-        case 'commitSize':
-          if (typeof msg.size === 'number') {
-            void vscode.workspace
-              .getConfiguration('shimeji')
-              .update('size', this.manager.getSize(), vscode.ConfigurationTarget.Global);
+        case 'setPetSize':
+          if (typeof msg.id === 'string' && typeof msg.size === 'number') {
+            this.callbacks.onPetSizeChanged(msg.id, msg.size);
           }
           break;
         case 'dragStart':
@@ -281,9 +274,6 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     <select id="charSelect" title="Choose Shimeji character">${optionsHtml}</select>
     <button id="addBtn" class="primary">+ Add</button>
     <button id="clearBtn">Clear</button>
-    <label class="size-control">
-      Size <input id="sizeSlider" type="range" min="20" max="128" value="${this.manager.getSize()}" />
-    </label>
   </div>
   <div id="stage"></div>
   <div id="contextMenu" role="menu">
@@ -312,7 +302,6 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     const charSelect = document.getElementById('charSelect');
     const addBtn = document.getElementById('addBtn');
     const clearBtn = document.getElementById('clearBtn');
-    const sizeSlider = document.getElementById('sizeSlider');
     const contextMenu = document.getElementById('contextMenu');
     const ctxSizeSlider = document.getElementById('ctxSizeSlider');
     const ctxSizeVal = document.getElementById('ctxSizeVal');
@@ -329,10 +318,10 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       contextTargetId = null;
     }
 
-    function openContextMenu(petId, clientX, clientY) {
+    function openContextMenu(petId, currentWidth, clientX, clientY) {
       contextTargetId = petId;
-      ctxSizeSlider.value = sizeSlider.value;
-      ctxSizeVal.textContent = sizeSlider.value + 'px';
+      ctxSizeSlider.value = String(currentWidth);
+      ctxSizeVal.textContent = currentWidth + 'px';
       contextMenu.style.display = 'block';
       const menuRect = contextMenu.getBoundingClientRect();
       const left = Math.max(4, Math.min(clientX, window.innerWidth - menuRect.width - 4));
@@ -354,13 +343,10 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     });
 
     ctxSizeSlider.addEventListener('input', () => {
+      if (!contextTargetId) return;
       const val = Number(ctxSizeSlider.value);
-      sizeSlider.value = String(val);
       ctxSizeVal.textContent = val + 'px';
-      vscode.postMessage({ type: 'setSize', size: val });
-    });
-    ctxSizeSlider.addEventListener('change', () => {
-      vscode.postMessage({ type: 'commitSize', size: Number(ctxSizeSlider.value) });
+      vscode.postMessage({ type: 'setPetSize', id: contextTargetId, size: val });
     });
 
     contextMenu.addEventListener('click', (e) => {
@@ -393,13 +379,6 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       vscode.postMessage({ type: 'clearPets' });
     });
 
-    sizeSlider.addEventListener('input', () => {
-      vscode.postMessage({ type: 'setSize', size: Number(sizeSlider.value) });
-    });
-    sizeSlider.addEventListener('change', () => {
-      vscode.postMessage({ type: 'commitSize', size: Number(sizeSlider.value) });
-    });
-
     stage.addEventListener('pointermove', (e) => {
       if (!draggingId) return;
       const rect = stage.getBoundingClientRect();
@@ -423,12 +402,6 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       const msg = event.data;
       if (msg.type !== 'frame') return;
 
-      if (typeof msg.size === 'number' && document.activeElement !== sizeSlider && document.activeElement !== ctxSizeSlider) {
-        sizeSlider.value = String(msg.size);
-        ctxSizeSlider.value = String(msg.size);
-        ctxSizeVal.textContent = msg.size + 'px';
-      }
-
       const activeIds = new Set();
       for (const pet of msg.pets) {
         activeIds.add(pet.id);
@@ -451,11 +424,14 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
             e.preventDefault();
             e.stopPropagation();
             draggingId = null;
-            openContextMenu(pet.id, e.clientX, e.clientY);
+            const currentWidth = Number(el.dataset.petWidth) || 36;
+            openContextMenu(pet.id, currentWidth, e.clientX, e.clientY);
           });
           stage.appendChild(el);
           petElements.set(pet.id, el);
         }
+
+        el.dataset.petWidth = String(pet.width);
 
         const key = pet.spriteKey || (pet.characterId + ':' + pet.state + ':' + pet.facing);
         const src = sprites[key];

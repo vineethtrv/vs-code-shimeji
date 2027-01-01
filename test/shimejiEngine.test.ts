@@ -223,4 +223,8 @@ test('shimeji manager supports context menu actions and cloning', () => {
   assert.ok(cloned);
   assert.equal(cloned.character.id, 'mochi-cat');
   assert.equal(manager.getCount(), 2);
+
+  assert.equal(manager.setPetSize(pet.id, 88), true);
+  assert.equal(pet.width, 88);
+  assert.equal(cloned.width, 48);
 });

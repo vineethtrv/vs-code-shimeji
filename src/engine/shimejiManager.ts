@@ -56,6 +56,31 @@ export class ShimejiManager {
     }
   }
 
+  /** Resize a single pet by ID without affecting other pets. */
+  public setPetSize(id: string, newSize: number): boolean {
+    const pet = this.getPet(id);
+    if (!pet) {
+      return false;
+    }
+    const clamped = Math.max(20, Math.min(128, newSize));
+    pet.setSize(clamped, this.bounds);
+    return true;
+  }
+
+  public getPetIndex(id: string): number {
+    return this.pets.findIndex((p) => p.id === id);
+  }
+
+  public setPetSizeByIndex(index: number, newSize: number): boolean {
+    const pet = this.pets[index];
+    if (!pet) {
+      return false;
+    }
+    const clamped = Math.max(20, Math.min(128, newSize));
+    pet.setSize(clamped, this.bounds);
+    return true;
+  }
+
   public setBounds(bounds: PlayBounds): void {
     if (bounds.width <= 0 || bounds.height <= 0) {
       return;

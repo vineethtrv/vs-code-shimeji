@@ -84,6 +84,14 @@ export function activate(context: vscode.ExtensionContext): void {
     }
   };
 
+  const setPetSizeSingle = (id: string, size: number) => {
+    const idx = panelManager.getPetIndex(id);
+    panelManager.setPetSize(id, size);
+    if (idx !== -1) {
+      editorManager.setPetSizeByIndex(idx, size);
+    }
+  };
+
   const webviewRenderer = new WebviewRenderer(
     context.extensionUri,
     spritePaths,
@@ -94,7 +102,7 @@ export function activate(context: vscode.ExtensionContext): void {
       onClonePet: clonePetBoth,
       onRemovePet: removePetBoth,
       onClearPets: clearPetsBoth,
-      onSizeChanged: setSizeBoth,
+      onPetSizeChanged: setPetSizeSingle,
     }
   );
 
