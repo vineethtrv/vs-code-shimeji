@@ -23,8 +23,6 @@ export function activate(context: vscode.ExtensionContext): void {
   const spritePaths = ensureSpriteAssets(spriteDir);
 
   const manifestSets = new Map<string, ManifestSpriteSet>();
-  const mochiCatDir = path.join(context.extensionPath, 'media', 'characters', 'mochi-cat');
-  manifestSets.set('mochi-cat', new ManifestSpriteSet(mochiCatDir));
 
   const customPetsDir = path.join(context.globalStorageUri.fsPath, 'custom-pets');
   for (const saved of loadSavedCustomPets(customPetsDir)) {

@@ -40,7 +40,7 @@ export class ManifestSpriteSet {
   private readonly animations: Record<string, ManifestAnimation>;
   private readonly intrinsicSize: number;
 
-  constructor(private readonly baseDir: string) {
+  constructor(baseDir: string) {
     const raw = fs.readFileSync(path.join(baseDir, 'manifest.json'), 'utf8');
     const manifest = JSON.parse(raw) as Partial<ShimejiManifest>;
     const sprites = Array.isArray(manifest.sprites) ? manifest.sprites : [];

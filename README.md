@@ -8,7 +8,7 @@ Adorable autonomous Shimeji pets that walk, crawl, climb walls and ceilings, jum
   - **Shimeji Playground** (Activity Bar panel): interactive stage where you can drag & throw pets, resize individual pets, and trigger actions via right-click context menu.
   - **Editor Mode**: renders pets directly inside your active text editor viewport.
 - **Built-in Characters**:
-  - **Mochi Cat (Pusheen)** (`mochi-cat`)
+  - **Mochi Cat** (`mochi-cat`)
   - **Chibi Ghost** (`chibi-ghost`)
   - **Code Bunny** (`code-bunny`)
 - **Upload Local Shimeji Pets** (Folder or `.zip`):

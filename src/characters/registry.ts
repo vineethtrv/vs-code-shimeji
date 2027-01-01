@@ -4,10 +4,10 @@ import { CharacterConfig } from '../types';
 export const CHARACTER_REGISTRY: Record<string, CharacterConfig> = {
   'mochi-cat': {
     id: 'mochi-cat',
-    name: 'Mochi Cat (Pusheen)',
-    tagline: 'Cozy 46-sprite Pusheen cat from shimeji.org/u/202h98lz (walks, crawls, climbs walls & ceilings, sits, and naps).',
-    primaryColor: '#D8CFC4',
-    accentColor: '#9E9388',
+    name: 'Mochi Cat',
+    tagline: 'Cozy cream-and-blush Mochi cat that walks, crawls, climbs walls & ceilings, sits, and naps.',
+    primaryColor: '#FFF5EB',
+    accentColor: '#FFB5C5',
     eyeColor: '#2D2A32',
     earStyle: 'cat',
     behavior: {
