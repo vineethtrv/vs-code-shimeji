@@ -27,6 +27,12 @@ export function activate(context: vscode.ExtensionContext): void {
   manifestSets.set('pikachu', new ManifestSpriteSet(pikachuDir));
   const deadpoolDir = path.join(context.extensionPath, 'media', 'characters', 'deadpool');
   manifestSets.set('deadpool', new ManifestSpriteSet(deadpoolDir));
+  const yuriDir = path.join(context.extensionPath, 'media', 'characters', 'yuri');
+  manifestSets.set('yuri', new ManifestSpriteSet(yuriDir));
+  const nezukoDir = path.join(context.extensionPath, 'media', 'characters', 'nezuko');
+  manifestSets.set('nezuko', new ManifestSpriteSet(nezukoDir));
+  const sonicDir = path.join(context.extensionPath, 'media', 'characters', 'sonic');
+  manifestSets.set('sonic', new ManifestSpriteSet(sonicDir));
 
   const config = vscode.workspace.getConfiguration('shimeji');
   const initialSize = config.get<number>('initialSize', 64);

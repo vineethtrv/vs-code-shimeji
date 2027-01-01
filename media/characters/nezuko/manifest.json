@@ -1,0 +1,1374 @@
+{
+  "sprites": [
+    {
+      "id": "sprite-1",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0000.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15160,
+      "originalPath": "sprites/0000.webp"
+    },
+    {
+      "id": "sprite-2",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0001.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15394,
+      "originalPath": "sprites/0001.webp"
+    },
+    {
+      "id": "sprite-3",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0002.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17528,
+      "originalPath": "sprites/0002.webp"
+    },
+    {
+      "id": "sprite-4",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0003.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15500,
+      "originalPath": "sprites/0003.webp"
+    },
+    {
+      "id": "sprite-5",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0004.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14836,
+      "originalPath": "sprites/0004.webp"
+    },
+    {
+      "id": "sprite-6",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0005.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14332,
+      "originalPath": "sprites/0005.webp"
+    },
+    {
+      "id": "sprite-7",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0006.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14394,
+      "originalPath": "sprites/0006.webp"
+    },
+    {
+      "id": "sprite-8",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0007.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15966,
+      "originalPath": "sprites/0007.webp"
+    },
+    {
+      "id": "sprite-9",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0008.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 5512,
+      "originalPath": "sprites/0008.webp"
+    },
+    {
+      "id": "sprite-10",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0009.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 5512,
+      "originalPath": "sprites/0009.webp"
+    },
+    {
+      "id": "sprite-11",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0010.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13462,
+      "originalPath": "sprites/0010.webp"
+    },
+    {
+      "id": "sprite-12",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0011.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16740,
+      "originalPath": "sprites/0011.webp"
+    },
+    {
+      "id": "sprite-13",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0012.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16862,
+      "originalPath": "sprites/0012.webp"
+    },
+    {
+      "id": "sprite-14",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0013.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17532,
+      "originalPath": "sprites/0013.webp"
+    },
+    {
+      "id": "sprite-15",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0014.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 6968,
+      "originalPath": "sprites/0014.webp"
+    },
+    {
+      "id": "sprite-16",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0015.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 6974,
+      "originalPath": "sprites/0015.webp"
+    },
+    {
+      "id": "sprite-17",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0016.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 6968,
+      "originalPath": "sprites/0016.webp"
+    },
+    {
+      "id": "sprite-18",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0017.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16252,
+      "originalPath": "sprites/0017.webp"
+    },
+    {
+      "id": "sprite-19",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0018.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14504,
+      "originalPath": "sprites/0018.webp"
+    },
+    {
+      "id": "sprite-20",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0019.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13766,
+      "originalPath": "sprites/0019.webp"
+    },
+    {
+      "id": "sprite-21",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0020.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13050,
+      "originalPath": "sprites/0020.webp"
+    },
+    {
+      "id": "sprite-22",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0021.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16908,
+      "originalPath": "sprites/0021.webp"
+    },
+    {
+      "id": "sprite-23",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0022.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14438,
+      "originalPath": "sprites/0022.webp"
+    },
+    {
+      "id": "sprite-24",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0023.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13516,
+      "originalPath": "sprites/0023.webp"
+    },
+    {
+      "id": "sprite-25",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0024.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15284,
+      "originalPath": "sprites/0024.webp"
+    },
+    {
+      "id": "sprite-26",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0025.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 12170,
+      "originalPath": "sprites/0025.webp"
+    },
+    {
+      "id": "sprite-27",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0026.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 5512,
+      "originalPath": "sprites/0026.webp"
+    },
+    {
+      "id": "sprite-28",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0027.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 5512,
+      "originalPath": "sprites/0027.webp"
+    },
+    {
+      "id": "sprite-29",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0028.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 5512,
+      "originalPath": "sprites/0028.webp"
+    },
+    {
+      "id": "sprite-30",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0029.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 5512,
+      "originalPath": "sprites/0029.webp"
+    },
+    {
+      "id": "sprite-31",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0030.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16676,
+      "originalPath": "sprites/0030.webp"
+    },
+    {
+      "id": "sprite-32",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0031.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15482,
+      "originalPath": "sprites/0031.webp"
+    },
+    {
+      "id": "sprite-33",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0032.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15760,
+      "originalPath": "sprites/0032.webp"
+    },
+    {
+      "id": "sprite-34",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0033.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15160,
+      "originalPath": "sprites/0033.webp"
+    },
+    {
+      "id": "sprite-35",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0034.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15160,
+      "originalPath": "sprites/0034.webp"
+    },
+    {
+      "id": "sprite-36",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0035.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16676,
+      "originalPath": "sprites/0035.webp"
+    },
+    {
+      "id": "sprite-37",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0036.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16676,
+      "originalPath": "sprites/0036.webp"
+    },
+    {
+      "id": "sprite-38",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0037.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16676,
+      "originalPath": "sprites/0037.webp"
+    },
+    {
+      "id": "sprite-39",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0038.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13766,
+      "originalPath": "sprites/0038.webp"
+    },
+    {
+      "id": "sprite-40",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0039.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13050,
+      "originalPath": "sprites/0039.webp"
+    },
+    {
+      "id": "sprite-41",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0040.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13050,
+      "originalPath": "sprites/0040.webp"
+    },
+    {
+      "id": "sprite-42",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0041.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13050,
+      "originalPath": "sprites/0041.webp"
+    },
+    {
+      "id": "sprite-43",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0042.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14504,
+      "originalPath": "sprites/0042.webp"
+    },
+    {
+      "id": "sprite-44",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0043.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16252,
+      "originalPath": "sprites/0043.webp"
+    },
+    {
+      "id": "sprite-45",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0044.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13766,
+      "originalPath": "sprites/0044.webp"
+    },
+    {
+      "id": "sprite-46",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0045.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13766,
+      "originalPath": "sprites/0045.webp"
+    },
+    {
+      "id": "sprite-47",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0046.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14504,
+      "originalPath": "sprites/0046.webp"
+    },
+    {
+      "id": "sprite-48",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0047.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17532,
+      "originalPath": "sprites/0047.webp"
+    },
+    {
+      "id": "sprite-49",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0048.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16862,
+      "originalPath": "sprites/0048.webp"
+    },
+    {
+      "id": "sprite-50",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0049.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16862,
+      "originalPath": "sprites/0049.webp"
+    },
+    {
+      "id": "sprite-51",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0050.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16740,
+      "originalPath": "sprites/0050.webp"
+    },
+    {
+      "id": "sprite-52",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0051.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17532,
+      "originalPath": "sprites/0051.webp"
+    },
+    {
+      "id": "sprite-53",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0052.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17532,
+      "originalPath": "sprites/0052.webp"
+    },
+    {
+      "id": "sprite-54",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0053.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17532,
+      "originalPath": "sprites/0053.webp"
+    },
+    {
+      "id": "sprite-55",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0054.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16740,
+      "originalPath": "sprites/0054.webp"
+    },
+    {
+      "id": "sprite-56",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0055.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16862,
+      "originalPath": "sprites/0055.webp"
+    },
+    {
+      "id": "sprite-57",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0056.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16862,
+      "originalPath": "sprites/0056.webp"
+    },
+    {
+      "id": "sprite-58",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0057.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16862,
+      "originalPath": "sprites/0057.webp"
+    },
+    {
+      "id": "sprite-59",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0058.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16740,
+      "originalPath": "sprites/0058.webp"
+    },
+    {
+      "id": "sprite-60",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0059.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 17532,
+      "originalPath": "sprites/0059.webp"
+    },
+    {
+      "id": "sprite-61",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0060.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15284,
+      "originalPath": "sprites/0060.webp"
+    },
+    {
+      "id": "sprite-62",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0061.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13516,
+      "originalPath": "sprites/0061.webp"
+    },
+    {
+      "id": "sprite-63",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0062.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 13516,
+      "originalPath": "sprites/0062.webp"
+    },
+    {
+      "id": "sprite-64",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0063.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14438,
+      "originalPath": "sprites/0063.webp"
+    },
+    {
+      "id": "sprite-65",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0064.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15284,
+      "originalPath": "sprites/0064.webp"
+    },
+    {
+      "id": "sprite-66",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0065.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14332,
+      "originalPath": "sprites/0065.webp"
+    },
+    {
+      "id": "sprite-67",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0066.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 14836,
+      "originalPath": "sprites/0066.webp"
+    },
+    {
+      "id": "sprite-68",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0067.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 15966,
+      "originalPath": "sprites/0067.webp"
+    },
+    {
+      "id": "sprite-69",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0068.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16908,
+      "originalPath": "sprites/0068.webp"
+    },
+    {
+      "id": "sprite-70",
+      "path": "/assets/cmlmriu6h0uwalp4e8w2t09r3/webp/sprites/0069.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 16908,
+      "originalPath": "sprites/0069.webp"
+    }
+  ],
+  "animations": {
+    "stand_left": {
+      "name": "stand_left",
+      "frames": [
+        {
+          "spriteId": "sprite-1",
+          "durationMs": 1494.0000000000002
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "stand_right": {
+      "name": "stand_right",
+      "frames": [
+        {
+          "spriteId": "sprite-1",
+          "durationMs": 1494.0000000000002
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "walk_left": {
+      "name": "walk_left",
+      "frames": [
+        {
+          "spriteId": "sprite-34",
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-2",
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-35",
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-3",
+          "durationMs": 99.60000000000001
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "walk_right": {
+      "name": "walk_right",
+      "frames": [
+        {
+          "spriteId": "sprite-34",
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-2",
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-35",
+          "durationMs": 99.60000000000001
+        },
+        {
+          "spriteId": "sprite-3",
+          "durationMs": 99.60000000000001
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "fall": {
+      "name": "fall",
+      "frames": [
+        {
+          "spriteId": "sprite-4",
+          "durationMs": 4150
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "bounce_left": {
+      "name": "bounce_left",
+      "frames": [
+        {
+          "spriteId": "sprite-18",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-19",
+          "durationMs": 132.8
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "bounce_right": {
+      "name": "bounce_right",
+      "frames": [
+        {
+          "spriteId": "sprite-18",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-19",
+          "durationMs": 132.8
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "climb_left": {
+      "name": "climb_left",
+      "frames": [
+        {
+          "spriteId": "sprite-14",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-48",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-12",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-13",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-49",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-50",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-51",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-52",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "climb_right": {
+      "name": "climb_right",
+      "frames": [
+        {
+          "spriteId": "sprite-14",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-48",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-12",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-13",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-49",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-50",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-51",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-52",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "climb_ceiling_left": {
+      "name": "climb_ceiling_left",
+      "frames": [
+        {
+          "spriteId": "sprite-25",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-61",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-23",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-24",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-62",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-63",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-64",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-65",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "climb_ceiling_right": {
+      "name": "climb_ceiling_right",
+      "frames": [
+        {
+          "spriteId": "sprite-25",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-61",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-23",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-24",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-62",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-63",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-64",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-65",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "descend_left": {
+      "name": "descend_left",
+      "frames": [
+        {
+          "spriteId": "sprite-53",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-54",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-55",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-56",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-57",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-58",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-59",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-60",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "descend_right": {
+      "name": "descend_right",
+      "frames": [
+        {
+          "spriteId": "sprite-53",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-54",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-55",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-56",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-57",
+          "durationMs": 265.6
+        },
+        {
+          "spriteId": "sprite-58",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-59",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-60",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "drag": {
+      "name": "drag",
+      "frames": [
+        {
+          "spriteId": "sprite-7",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-5",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-6",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-8",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-66",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-67",
+          "durationMs": 132.8
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "fling": {
+      "name": "fling",
+      "frames": [
+        {
+          "spriteId": "sprite-68",
+          "durationMs": 4150
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_left": {
+      "name": "jump_left",
+      "frames": [
+        {
+          "spriteId": "sprite-22",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_right": {
+      "name": "jump_right",
+      "frames": [
+        {
+          "spriteId": "sprite-22",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_up_left": {
+      "name": "jump_up_left",
+      "frames": [
+        {
+          "spriteId": "sprite-69",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_up_right": {
+      "name": "jump_up_right",
+      "frames": [
+        {
+          "spriteId": "sprite-69",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_down_left": {
+      "name": "jump_down_left",
+      "frames": [
+        {
+          "spriteId": "sprite-70",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "jump_down_right": {
+      "name": "jump_down_right",
+      "frames": [
+        {
+          "spriteId": "sprite-70",
+          "durationMs": 33.2
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "sit_left": {
+      "name": "sit_left",
+      "frames": [
+        {
+          "spriteId": "sprite-11",
+          "durationMs": 2490
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_right": {
+      "name": "sit_right",
+      "frames": [
+        {
+          "spriteId": "sprite-11",
+          "durationMs": 2490
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_dangle_left": {
+      "name": "sit_dangle_left",
+      "frames": [
+        {
+          "spriteId": "sprite-36",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-32",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-37",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-33",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-38",
+          "durationMs": 83
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "sit_dangle_right": {
+      "name": "sit_dangle_right",
+      "frames": [
+        {
+          "spriteId": "sprite-36",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-32",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-37",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-33",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-38",
+          "durationMs": 83
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "sit_look_up_left": {
+      "name": "sit_look_up_left",
+      "frames": [
+        {
+          "spriteId": "sprite-26",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_look_up_right": {
+      "name": "sit_look_up_right",
+      "frames": [
+        {
+          "spriteId": "sprite-26",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_down_left": {
+      "name": "sit_down_left",
+      "frames": [
+        {
+          "spriteId": "sprite-31",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sit_down_right": {
+      "name": "sit_down_right",
+      "frames": [
+        {
+          "spriteId": "sprite-31",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sprawl_left": {
+      "name": "sprawl_left",
+      "frames": [
+        {
+          "spriteId": "sprite-42",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "sprawl_right": {
+      "name": "sprawl_right",
+      "frames": [
+        {
+          "spriteId": "sprite-42",
+          "durationMs": 4980
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "wink_left": {
+      "name": "wink_left",
+      "frames": [
+        {
+          "spriteId": "sprite-15",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-16",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-17",
+          "durationMs": 332
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "wink_right": {
+      "name": "wink_right",
+      "frames": [
+        {
+          "spriteId": "sprite-15",
+          "durationMs": 249.00000000000003
+        },
+        {
+          "spriteId": "sprite-16",
+          "durationMs": 83
+        },
+        {
+          "spriteId": "sprite-17",
+          "durationMs": 332
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "tripping_left": {
+      "name": "tripping_left",
+      "frames": [
+        {
+          "spriteId": "sprite-43",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-44",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-45",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-46",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-47",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "tripping_right": {
+      "name": "tripping_right",
+      "frames": [
+        {
+          "spriteId": "sprite-43",
+          "durationMs": 132.8
+        },
+        {
+          "spriteId": "sprite-44",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-45",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-46",
+          "durationMs": 166
+        },
+        {
+          "spriteId": "sprite-47",
+          "durationMs": 66.4
+        }
+      ],
+      "loop": "ONESHOT"
+    },
+    "creep_left": {
+      "name": "creep_left",
+      "frames": [
+        {
+          "spriteId": "sprite-20",
+          "durationMs": 464.80000000000007
+        },
+        {
+          "spriteId": "sprite-39",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-21",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-40",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-41",
+          "durationMs": 398.40000000000003
+        }
+      ],
+      "loop": "LOOP"
+    },
+    "creep_right": {
+      "name": "creep_right",
+      "frames": [
+        {
+          "spriteId": "sprite-20",
+          "durationMs": 464.80000000000007
+        },
+        {
+          "spriteId": "sprite-39",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-21",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-40",
+          "durationMs": 66.4
+        },
+        {
+          "spriteId": "sprite-41",
+          "durationMs": 398.40000000000003
+        }
+      ],
+      "loop": "LOOP"
+    }
+  },
+  "defaultAnimation": "fall",
+  "animationOrder": [
+    "stand_left",
+    "stand_right",
+    "walk_left",
+    "walk_right",
+    "fall",
+    "bounce_left",
+    "bounce_right",
+    "climb_left",
+    "climb_right",
+    "climb_ceiling_left",
+    "climb_ceiling_right",
+    "descend_left",
+    "descend_right",
+    "drag",
+    "fling",
+    "jump_left",
+    "jump_right",
+    "jump_up_left",
+    "jump_up_right",
+    "jump_down_left",
+    "jump_down_right",
+    "sit_left",
+    "sit_right",
+    "sit_dangle_left",
+    "sit_dangle_right",
+    "sit_look_up_left",
+    "sit_look_up_right",
+    "sit_down_left",
+    "sit_down_right",
+    "sprawl_left",
+    "sprawl_right",
+    "wink_left",
+    "wink_right",
+    "tripping_left",
+    "tripping_right",
+    "creep_left",
+    "creep_right"
+  ],
+  "imageOrder": [
+    "sprite-1",
+    "sprite-34",
+    "sprite-2",
+    "sprite-35",
+    "sprite-3",
+    "sprite-4",
+    "sprite-18",
+    "sprite-19",
+    "sprite-14",
+    "sprite-48",
+    "sprite-12",
+    "sprite-13",
+    "sprite-49",
+    "sprite-50",
+    "sprite-51",
+    "sprite-52",
+    "sprite-25",
+    "sprite-61",
+    "sprite-23",
+    "sprite-24",
+    "sprite-62",
+    "sprite-63",
+    "sprite-64",
+    "sprite-65",
+    "sprite-53",
+    "sprite-54",
+    "sprite-55",
+    "sprite-56",
+    "sprite-57",
+    "sprite-58",
+    "sprite-59",
+    "sprite-60",
+    "sprite-7",
+    "sprite-5",
+    "sprite-6",
+    "sprite-8",
+    "sprite-66",
+    "sprite-67",
+    "sprite-68",
+    "sprite-22",
+    "sprite-69",
+    "sprite-70",
+    "sprite-11",
+    "sprite-36",
+    "sprite-32",
+    "sprite-37",
+    "sprite-33",
+    "sprite-38",
+    "sprite-26",
+    "sprite-31",
+    "sprite-42",
+    "sprite-15",
+    "sprite-16",
+    "sprite-17",
+    "sprite-43",
+    "sprite-44",
+    "sprite-45",
+    "sprite-46",
+    "sprite-47",
+    "sprite-20",
+    "sprite-39",
+    "sprite-21",
+    "sprite-40",
+    "sprite-41"
+  ]
+}

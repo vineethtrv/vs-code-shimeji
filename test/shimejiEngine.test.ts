@@ -112,6 +112,26 @@ test('manifest sprite loader resolves 46-sprite Pusheen cat animations from shim
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });
 
+test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () => {
+  const yuriSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'yuri'));
+  assert.equal(yuriSet.getAllSpriteEntries().size, 70);
+  assert.equal(yuriSet.getIntrinsicSize(), 512);
+  assert.ok(yuriSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(yuriSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const nezukoSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'nezuko'));
+  assert.equal(nezukoSet.getAllSpriteEntries().size, 70);
+  assert.equal(nezukoSet.getIntrinsicSize(), 512);
+  assert.ok(nezukoSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+  assert.ok(nezukoSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const sonicSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'sonic'));
+  assert.equal(sonicSet.getAllSpriteEntries().size, 46);
+  assert.equal(sonicSet.getIntrinsicSize(), 128);
+  assert.ok(sonicSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+});
+
 test('manifest sprite loader resolves 46-sprite Spider-Man animations from shimeji.org/u/8lvnztxu', () => {
   const spideyDir = path.join(process.cwd(), 'media', 'characters', 'spiderman');
   const set = new ManifestSpriteSet(spideyDir);
@@ -131,6 +151,26 @@ test('manifest sprite loader resolves 46-sprite Spider-Man animations from shime
   assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
   assert.ok(jumpFrame?.filePath.endsWith('.webp'));
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
+});
+
+test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () => {
+  const yuriSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'yuri'));
+  assert.equal(yuriSet.getAllSpriteEntries().size, 70);
+  assert.equal(yuriSet.getIntrinsicSize(), 512);
+  assert.ok(yuriSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(yuriSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const nezukoSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'nezuko'));
+  assert.equal(nezukoSet.getAllSpriteEntries().size, 70);
+  assert.equal(nezukoSet.getIntrinsicSize(), 512);
+  assert.ok(nezukoSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+  assert.ok(nezukoSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const sonicSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'sonic'));
+  assert.equal(sonicSet.getAllSpriteEntries().size, 46);
+  assert.equal(sonicSet.getIntrinsicSize(), 128);
+  assert.ok(sonicSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
 });
 
 test('manifest sprite loader resolves 71-sprite Puppy animations from shimeji.org/u/6rkkxj1h', () => {
@@ -198,6 +238,26 @@ test('manifest sprite loader resolves 46-sprite Pikachu animations from shimeji.
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });
 
+test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () => {
+  const yuriSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'yuri'));
+  assert.equal(yuriSet.getAllSpriteEntries().size, 70);
+  assert.equal(yuriSet.getIntrinsicSize(), 512);
+  assert.ok(yuriSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(yuriSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const nezukoSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'nezuko'));
+  assert.equal(nezukoSet.getAllSpriteEntries().size, 70);
+  assert.equal(nezukoSet.getIntrinsicSize(), 512);
+  assert.ok(nezukoSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+  assert.ok(nezukoSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const sonicSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'sonic'));
+  assert.equal(sonicSet.getAllSpriteEntries().size, 46);
+  assert.equal(sonicSet.getIntrinsicSize(), 128);
+  assert.ok(sonicSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
+});
+
 test('shimeji manager supports context menu actions and cloning', () => {
   const manager = new ShimejiManager(48, { width: 400, height: 300 });
   const pet = manager.addPet('mochi-cat');
@@ -248,4 +308,24 @@ test('manifest sprite loader resolves 46-sprite Deadpool animations from shimeji
   assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
   assert.ok(jumpFrame?.filePath.endsWith('.webp'));
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
+});
+
+test('manifest sprite loader resolves Yuri, Nezuko, and Sonic animations', () => {
+  const yuriSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'yuri'));
+  assert.equal(yuriSet.getAllSpriteEntries().size, 70);
+  assert.equal(yuriSet.getIntrinsicSize(), 512);
+  assert.ok(yuriSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(yuriSet.resolveFrame('sit', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const nezukoSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'nezuko'));
+  assert.equal(nezukoSet.getAllSpriteEntries().size, 70);
+  assert.equal(nezukoSet.getIntrinsicSize(), 512);
+  assert.ok(nezukoSet.resolveFrame('climb_wall', 'right', 0)?.flipX);
+  assert.ok(nezukoSet.resolveFrame('sleep', 'left', 0)?.filePath.endsWith('.webp'));
+
+  const sonicSet = new ManifestSpriteSet(path.join(process.cwd(), 'media', 'characters', 'sonic'));
+  assert.equal(sonicSet.getAllSpriteEntries().size, 46);
+  assert.equal(sonicSet.getIntrinsicSize(), 128);
+  assert.ok(sonicSet.resolveFrame('walk', 'left', 0)?.filePath.endsWith('.webp'));
+  assert.ok(sonicSet.resolveFrame('jump', 'left', 0)?.filePath.endsWith('.webp'));
 });
