@@ -197,3 +197,30 @@ test('manifest sprite loader resolves 46-sprite Pikachu animations from shimeji.
   assert.ok(jumpFrame?.filePath.endsWith('.webp'));
   assert.ok(dragFrame?.filePath.endsWith('.webp'));
 });
+
+test('shimeji manager supports context menu actions and cloning', () => {
+  const manager = new ShimejiManager(48, { width: 400, height: 300 });
+  const pet = manager.addPet('mochi-cat');
+
+  assert.equal(manager.triggerPetAction(pet.id, 'walk_left'), true);
+  assert.equal(pet.state, 'walk');
+  assert.equal(pet.facing, 'left');
+
+  assert.equal(manager.triggerPetAction(pet.id, 'creep_right'), true);
+  assert.equal(pet.state, 'crawl');
+  assert.equal(pet.facing, 'right');
+
+  assert.equal(manager.triggerPetAction(pet.id, 'jump'), true);
+  assert.equal(pet.state, 'jump');
+
+  assert.equal(manager.triggerPetAction(pet.id, 'sit'), true);
+  assert.equal(pet.state, 'sit');
+
+  assert.equal(manager.triggerPetAction(pet.id, 'stand'), true);
+  assert.equal(pet.state, 'idle');
+
+  const cloned = manager.clonePet(pet.id);
+  assert.ok(cloned);
+  assert.equal(cloned.character.id, 'mochi-cat');
+  assert.equal(manager.getCount(), 2);
+});

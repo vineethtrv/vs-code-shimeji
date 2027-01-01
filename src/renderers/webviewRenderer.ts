@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 import { ManifestSpriteSet } from '../characters/manifestLoader';
 import { getAllCharacters } from '../characters/registry';
 import { ShimejiManager } from '../engine/shimejiManager';
-import { ShimejiSnapshot } from '../types';
+import { PetAction, ShimejiSnapshot } from '../types';
 
 /**
  * Interactive Sidebar/Panel WebviewView renderer with smooth updates,
@@ -22,6 +22,8 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     private readonly manager: ShimejiManager,
     private readonly callbacks: {
       onAddPet: (characterId: string) => void;
+      onClonePet: (id: string) => void;
+      onRemovePet: (id: string) => void;
       onClearPets: () => void;
       onSizeChanged: (size: number) => void;
     }
@@ -80,6 +82,21 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
           break;
         case 'dragEnd':
           this.manager.getPet(msg.id)?.endDrag(msg.vx ?? 0, msg.vy ?? 0);
+          break;
+        case 'petAction':
+          if (typeof msg.id === 'string' && typeof msg.action === 'string') {
+            this.manager.triggerPetAction(msg.id, msg.action as PetAction);
+          }
+          break;
+        case 'clonePet':
+          if (typeof msg.id === 'string') {
+            this.callbacks.onClonePet(msg.id);
+          }
+          break;
+        case 'removePet':
+          if (typeof msg.id === 'string') {
+            this.callbacks.onRemovePet(msg.id);
+          }
           break;
       }
     });
@@ -206,6 +223,57 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     .pet:active {
       cursor: grabbing;
     }
+    #contextMenu {
+      position: fixed;
+      z-index: 1000;
+      display: none;
+      min-width: 175px;
+      padding: 4px;
+      border-radius: 6px;
+      background: var(--vscode-menu-background, #252526);
+      color: var(--vscode-menu-foreground, #cccccc);
+      border: 1px solid var(--vscode-menu-border, #454545);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      font-size: 12px;
+    }
+    .ctx-section {
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .ctx-section input[type="range"] {
+      width: 84px;
+    }
+    .ctx-sep {
+      height: 1px;
+      margin: 4px 0;
+      background: var(--vscode-menu-separatorBackground, #454545);
+    }
+    .ctx-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 5px 8px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .ctx-item:hover {
+      background: var(--vscode-menu-selectionBackground, #094771);
+      color: var(--vscode-menu-selectionForeground, #ffffff);
+    }
+    .ctx-item.danger:hover {
+      background: #9e2a2b;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -218,6 +286,25 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     </label>
   </div>
   <div id="stage"></div>
+  <div id="contextMenu" role="menu">
+    <div class="ctx-section">
+      <span>Size <strong id="ctxSizeVal">${this.manager.getSize()}px</strong></span>
+      <input id="ctxSizeSlider" type="range" min="20" max="128" value="${this.manager.getSize()}" />
+    </div>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" data-action="walk_left">← Go to Left</button>
+    <button class="ctx-item" data-action="walk_right">→ Go to Right</button>
+    <button class="ctx-item" data-action="creep_left">🐾 Creep Left</button>
+    <button class="ctx-item" data-action="creep_right">🐾 Creep Right</button>
+    <button class="ctx-item" data-action="jump">⬆️ Jump</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" data-action="idle">😌 Idle</button>
+    <button class="ctx-item" data-action="sit">🧘 Sit</button>
+    <button class="ctx-item" data-action="stand">🧍 Stand</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" data-cmd="clonePet">👯 Clone</button>
+    <button class="ctx-item danger" data-cmd="removePet">🗑️ Remove</button>
+  </div>
 
   <script nonce="${nonce}">
     const vscode = acquireVsCodeApi();
@@ -226,12 +313,68 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
     const addBtn = document.getElementById('addBtn');
     const clearBtn = document.getElementById('clearBtn');
     const sizeSlider = document.getElementById('sizeSlider');
+    const contextMenu = document.getElementById('contextMenu');
+    const ctxSizeSlider = document.getElementById('ctxSizeSlider');
+    const ctxSizeVal = document.getElementById('ctxSizeVal');
     const sprites = ${JSON.stringify(spriteUriMap)};
 
     const petElements = new Map();
     let draggingId = null;
+    let contextTargetId = null;
     let lastPointer = { x: 0, y: 0, t: 0 };
     let velocity = { vx: 0, vy: 0 };
+
+    function closeContextMenu() {
+      contextMenu.style.display = 'none';
+      contextTargetId = null;
+    }
+
+    function openContextMenu(petId, clientX, clientY) {
+      contextTargetId = petId;
+      ctxSizeSlider.value = sizeSlider.value;
+      ctxSizeVal.textContent = sizeSlider.value + 'px';
+      contextMenu.style.display = 'block';
+      const menuRect = contextMenu.getBoundingClientRect();
+      const left = Math.max(4, Math.min(clientX, window.innerWidth - menuRect.width - 4));
+      const top = Math.max(4, Math.min(clientY, window.innerHeight - menuRect.height - 4));
+      contextMenu.style.left = left + 'px';
+      contextMenu.style.top = top + 'px';
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (contextMenu.style.display === 'block' && !contextMenu.contains(e.target)) {
+        closeContextMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeContextMenu();
+      }
+    });
+
+    ctxSizeSlider.addEventListener('input', () => {
+      const val = Number(ctxSizeSlider.value);
+      sizeSlider.value = String(val);
+      ctxSizeVal.textContent = val + 'px';
+      vscode.postMessage({ type: 'setSize', size: val });
+    });
+    ctxSizeSlider.addEventListener('change', () => {
+      vscode.postMessage({ type: 'commitSize', size: Number(ctxSizeSlider.value) });
+    });
+
+    contextMenu.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !contextTargetId) return;
+      const action = btn.dataset.action;
+      const cmd = btn.dataset.cmd;
+      if (action) {
+        vscode.postMessage({ type: 'petAction', id: contextTargetId, action });
+      } else if (cmd) {
+        vscode.postMessage({ type: cmd, id: contextTargetId });
+      }
+      closeContextMenu();
+    });
 
     function reportBounds() {
       const rect = stage.getBoundingClientRect();
@@ -280,8 +423,10 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
       const msg = event.data;
       if (msg.type !== 'frame') return;
 
-      if (typeof msg.size === 'number' && document.activeElement !== sizeSlider) {
+      if (typeof msg.size === 'number' && document.activeElement !== sizeSlider && document.activeElement !== ctxSizeSlider) {
         sizeSlider.value = String(msg.size);
+        ctxSizeSlider.value = String(msg.size);
+        ctxSizeVal.textContent = msg.size + 'px';
       }
 
       const activeIds = new Set();
@@ -293,12 +438,20 @@ export class WebviewRenderer implements vscode.WebviewViewProvider {
           el.className = 'pet';
           el.draggable = false;
           el.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0) return;
             e.preventDefault();
+            closeContextMenu();
             draggingId = pet.id;
             const rect = stage.getBoundingClientRect();
             lastPointer = { x: e.clientX - rect.left, y: e.clientY - rect.top, t: performance.now() };
             velocity = { vx: 0, vy: 0 };
             vscode.postMessage({ type: 'dragStart', id: pet.id });
+          });
+          el.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            draggingId = null;
+            openContextMenu(pet.id, e.clientX, e.clientY);
           });
           stage.appendChild(el);
           petElements.set(pet.id, el);

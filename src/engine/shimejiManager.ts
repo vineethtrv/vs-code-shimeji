@@ -1,4 +1,4 @@
-import { PlayBounds, ShimejiSnapshot } from '../types';
+import { PetAction, PlayBounds, ShimejiSnapshot } from '../types';
 import { ShimejiInstance } from './shimejiInstance';
 
 /** Manages all active Shimeji instances, their size, bounds, and simulation ticks. */
@@ -68,6 +68,23 @@ export class ShimejiManager {
 
   public getPet(id: string): ShimejiInstance | undefined {
     return this.pets.find((p) => p.id === id);
+  }
+
+  public triggerPetAction(id: string, action: PetAction): boolean {
+    const pet = this.getPet(id);
+    if (!pet) {
+      return false;
+    }
+    pet.triggerAction(action, this.bounds);
+    return true;
+  }
+
+  public clonePet(id: string): ShimejiInstance | undefined {
+    const source = this.getPet(id);
+    if (!source) {
+      return undefined;
+    }
+    return this.addPet(source.character.id);
   }
 
   public tick(dt: number): void {

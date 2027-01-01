@@ -2,6 +2,7 @@ import { getCharacter } from '../characters/registry';
 import {
   CharacterConfig,
   FacingDirection,
+  PetAction,
   PlayBounds,
   ShimejiSnapshot,
   ShimejiState,
@@ -76,6 +77,65 @@ export class ShimejiInstance {
     this.vy = Math.max(-500, Math.min(500, vy));
     this.state = 'fall';
     this.stateTimer = 2;
+  }
+
+  /** Force the pet into a specific user-triggered action from the context menu. */
+  public triggerAction(action: PetAction, bounds: PlayBounds): void {
+    const maxY = Math.max(0, bounds.height - this.height);
+    this.isDragged = false;
+    this.stateElapsedMs = 0;
+
+    switch (action) {
+      case 'walk_left':
+        this.y = maxY;
+        this.facing = 'left';
+        this.state = 'walk';
+        this.stateTimer = 3.5;
+        break;
+      case 'walk_right':
+        this.y = maxY;
+        this.facing = 'right';
+        this.state = 'walk';
+        this.stateTimer = 3.5;
+        break;
+      case 'creep_left':
+        this.y = maxY;
+        this.facing = 'left';
+        this.state = 'crawl';
+        this.stateTimer = 3.5;
+        break;
+      case 'creep_right':
+        this.y = maxY;
+        this.facing = 'right';
+        this.state = 'crawl';
+        this.stateTimer = 3.5;
+        break;
+      case 'jump':
+        this.vy = this.character.behavior.jumpVelocity;
+        this.vx =
+          (this.facing === 'right' ? 1 : -1) *
+          this.character.behavior.walkSpeed *
+          0.8;
+        this.state = 'jump';
+        this.stateTimer = 2;
+        break;
+      case 'sit':
+        this.y = maxY;
+        this.vx = 0;
+        this.vy = 0;
+        this.state = 'sit';
+        this.stateTimer = 4;
+        break;
+      case 'stand':
+      case 'idle':
+      default:
+        this.y = maxY;
+        this.vx = 0;
+        this.vy = 0;
+        this.state = 'idle';
+        this.stateTimer = 3;
+        break;
+    }
   }
 
   /** Advance physics & autonomous behavior by dt seconds. */

@@ -69,6 +69,21 @@ export function activate(context: vscode.ExtensionContext): void {
     updateStatusBar();
   };
 
+  const clonePetBoth = (id: string) => {
+    const cloned = panelManager.clonePet(id);
+    if (cloned) {
+      editorManager.addPet(cloned.character.id);
+      updateStatusBar();
+    }
+  };
+
+  const removePetBoth = (id: string) => {
+    if (panelManager.removePetById(id)) {
+      editorManager.removeLastPet();
+      updateStatusBar();
+    }
+  };
+
   const webviewRenderer = new WebviewRenderer(
     context.extensionUri,
     spritePaths,
@@ -76,6 +91,8 @@ export function activate(context: vscode.ExtensionContext): void {
     panelManager,
     {
       onAddPet: addPetBoth,
+      onClonePet: clonePetBoth,
+      onRemovePet: removePetBoth,
       onClearPets: clearPetsBoth,
       onSizeChanged: setSizeBoth,
     }

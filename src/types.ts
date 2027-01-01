@@ -13,6 +13,16 @@ export type ShimejiState =
 
 export type FacingDirection = 'left' | 'right';
 
+export type PetAction =
+  | 'walk_left'
+  | 'walk_right'
+  | 'creep_left'
+  | 'creep_right'
+  | 'jump'
+  | 'idle'
+  | 'sit'
+  | 'stand';
+
 export type RenderMode = 'both' | 'editor' | 'panel';
 
 /** Per-character behavior weights and physics tuning. */
