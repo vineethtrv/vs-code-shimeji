@@ -228,3 +228,24 @@ test('shimeji manager supports context menu actions and cloning', () => {
   assert.equal(pet.width, 88);
   assert.equal(cloned.width, 48);
 });
+
+test('manifest sprite loader resolves 46-sprite Deadpool animations from shimeji.org/u/9br5quvu', () => {
+  const deadpoolDir = path.join(process.cwd(), 'media', 'characters', 'deadpool');
+  const set = new ManifestSpriteSet(deadpoolDir);
+  assert.equal(set.getAllSpriteEntries().size, 46);
+  assert.equal(set.getIntrinsicSize(), 128);
+
+  const walkFrame = set.resolveFrame('walk', 'left', 0);
+  const crawlFrame = set.resolveFrame('crawl', 'left', 0);
+  const climbFrame = set.resolveFrame('climb_wall', 'right', 0);
+  const ceilingFrame = set.resolveFrame('climb_ceiling', 'left', 0);
+  const jumpFrame = set.resolveFrame('jump', 'left', 0);
+  const dragFrame = set.resolveFrame('drag', 'left', 0);
+
+  assert.ok(walkFrame?.filePath.endsWith('.webp'));
+  assert.ok(crawlFrame?.filePath.endsWith('.webp'));
+  assert.equal(climbFrame?.flipX, true);
+  assert.ok(ceilingFrame?.filePath.endsWith('.webp'));
+  assert.ok(jumpFrame?.filePath.endsWith('.webp'));
+  assert.ok(dragFrame?.filePath.endsWith('.webp'));
+});
