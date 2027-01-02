@@ -1,8 +1,8 @@
 {
   "name": "vscode-shimeji-pets",
-  "displayName": "VS Code Shimeji Pets",
-  "description": "Adorable autonomous Shimeji pets that walk, crawl, climb, and jump in your VS Code editor and pet playground.",
-  "version": "0.1.0",
+  "displayName": "Cute Shimeji Pets",
+  "description": "Bring your VS Code to life with cute Shimeji pets that walk, climb walls, jump, and play right in your editor—plus upload any custom mascot from shimeji.org!",
+  "version": "0.1.1",
   "publisher": "vineethtrv",
   "license": "MIT",
   "icon": "media/icon.png",

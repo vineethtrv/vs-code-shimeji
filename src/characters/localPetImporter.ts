@@ -6,6 +6,7 @@ import { ManifestSpriteSet } from './manifestLoader';
 import { registerCustomCharacter, unregisterCustomCharacter } from './registry';
 
 const IMAGE_EXTENSIONS = new Set(['.png', '.webp', '.gif', '.jpg', '.jpeg']);
+const IGNORED_SPRITE_BASENAMES = new Set(['icon', 'banner', 'thumbnail', 'preview']);
 const DEFAULT_SPRITE_SIZE = 128;
 
 export interface ImportedPetResult {
@@ -233,6 +234,14 @@ function collectImagesRecursive(dir: string, out: string[], depth = 0): void {
   }
 }
 
+function filterNonSpriteMetadata(files: string[]): string[] {
+  const filtered = files.filter((filePath) => {
+    const base = path.basename(filePath, path.extname(filePath)).toLowerCase();
+    return !IGNORED_SPRITE_BASENAMES.has(base);
+  });
+  return filtered.length > 0 ? filtered : files;
+}
+
 function findSpriteFiles(rootDir: string): string[] {
   const candidates = [
     path.join(rootDir, 'sprites'),
@@ -251,13 +260,15 @@ function findSpriteFiles(rootDir: string): string[] {
       .map((e) => path.join(dir, e.name))
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     if (files.length > 0) {
-      return files;
+      return filterNonSpriteMetadata(files);
     }
   }
 
   const recursive: string[] = [];
   collectImagesRecursive(rootDir, recursive);
-  return recursive.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  return filterNonSpriteMetadata(
+    recursive.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  );
 }
 
 function isValidShimejiManifest(manifestPath: string): boolean {
@@ -353,10 +364,12 @@ function buildGeneratedManifest(spriteFiles: string[], destSpritesDir: string): 
     sprawl_right: makeAnim('sprawl_right', 'LOOP', sleepIds, 600),
   };
 
+  const primarySprite = sprites.find((s) => s.id === 'shime1') ?? sprites[0];
+
   return JSON.stringify(
     {
-      spriteWidth: sprites[0].width,
-      spriteHeight: sprites[0].height,
+      spriteWidth: primarySprite.width,
+      spriteHeight: primarySprite.height,
       sprites,
       animations,
     },

@@ -1,6 +1,11 @@
-# Cute Shimeji Pets
+# VS Code Shimeji Pets
 
 Adorable autonomous Shimeji pets that walk, crawl, climb walls and ceilings, jump, sit, and nap inside your VS Code editor and the interactive Shimeji Playground.
+
+![VS Code Shimeji Pets intro demo](media/Doc/intro.gif)
+
+- **Version**: `0.1.1`
+- **Repository**: [https://github.com/vineethtrv/vscode-shimeji-pets](https://github.com/vineethtrv/vscode-shimeji-pets)
 
 ## Features & Demos
 
@@ -59,6 +64,26 @@ Click **📤 Upload** in the Shimeji Playground toolbar to open the upload guide
 - `shimeji.autoSpawn`: Automatically spawn the default pet on first startup (`true`).
 - `shimeji.editorFps`: Editor Mode decoration refresh rate, `6`–`30` (`30`).
 - `shimeji.editorWidth` / `shimeji.editorHeight`: Playable bounds in pixels for Editor Mode (`920` × `560`).
+
+## Recent Fixes (`0.1.1`)
+
+- **Editor Mode sprite scaling**: Fixed oversized/zoomed custom characters in Editor Mode by skipping `16×16` tray/metadata icons (`icon.png`, `banner.*`, `thumbnail.*`) during import and scaling each frame by its own intrinsic pixel dimensions.
+- **Sidebar Webview reload**: Retained Webview context when hidden and refreshed sprite URIs on visibility restore so pets never turn into blank outlined boxes after switching sidebars.
+- **Session persistence**: Saved active pets and individual pet sizes in `globalState` so they remain across VS Code restarts.
+- **Local pet pack compatibility**: Added support for `manifest.json` + `animation.json` sequence packs, `shimeji.org` packs, and classic `shime1`–`shime46` folders/`.zip` archives.
+
+## Developer Details
+
+- **Publisher**: `vineethtrv`
+- **Source Repository**: [https://github.com/vineethtrv/vscode-shimeji-pets](https://github.com/vineethtrv/vscode-shimeji-pets)
+- **Issues & Contributions**: [https://github.com/vineethtrv/vscode-shimeji-pets/issues](https://github.com/vineethtrv/vscode-shimeji-pets/issues)
+- **Build & Test**:
+  ```bash
+  npm install
+  npm run typecheck
+  npm test
+  npm run compile
+  ```
 
 ## License
 

@@ -346,3 +346,30 @@ test('shimeji manager exports and restores active pets with individual sizes', (
   assert.equal(manager2.removePetByIndex(0), true);
   assert.deepEqual(manager2.getSavedStates(), [{ characterId: 'chibi-ghost', size: 96 }]);
 });
+
+test('localPetImporter ignores 16x16 icon.png so shimeN sprites keep 128x128 intrinsic size', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shimeji-icon-skip-'));
+  try {
+    const storageDir = path.join(tmpRoot, 'storage');
+    const zipPath = path.join(tmpRoot, 'Spider.zip');
+    fs.writeFileSync(
+      zipPath,
+      buildTestZip([
+        { name: 'Shimeji_Spiderman/img/icon.png', data: createFakePng(16, 16), deflate: true },
+        { name: 'Shimeji_Spiderman/img/shime1.png', data: createFakePng(128, 128), deflate: true },
+        { name: 'Shimeji_Spiderman/img/shime2.png', data: createFakePng(128, 128), deflate: true },
+      ])
+    );
+
+    const imported = importLocalPetFromZip(zipPath, storageDir);
+    assert.equal(imported.manifestSet.getIntrinsicSize(), 128);
+    const frame = imported.manifestSet.resolveFrame('walk', 'left', 0);
+    assert.equal(frame?.key, 'shime1');
+    assert.equal(frame?.width, 128);
+    assert.equal(frame?.height, 128);
+
+    deleteCustomPet(storageDir, imported.config.id);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});

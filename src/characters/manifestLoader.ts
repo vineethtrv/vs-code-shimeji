@@ -21,6 +21,8 @@ interface ManifestAnimation {
 }
 
 interface ShimejiManifest {
+  spriteWidth?: number;
+  spriteHeight?: number;
   sprites: ManifestSprite[];
   animations: Record<string, ManifestAnimation>;
 }
@@ -29,6 +31,14 @@ export interface ResolvedSpriteFrame {
   key: string;
   filePath: string;
   flipX: boolean;
+  width?: number;
+  height?: number;
+}
+
+interface StoredSpriteEntry {
+  filePath: string;
+  width?: number;
+  height?: number;
 }
 
 /**
@@ -36,7 +46,7 @@ export interface ResolvedSpriteFrame {
  * and resolves the active frame for any (state, facing, elapsedMs).
  */
 export class ManifestSpriteSet {
-  private readonly spriteById = new Map<string, string>();
+  private readonly spriteById = new Map<string, StoredSpriteEntry>();
   private readonly animations: Record<string, ManifestAnimation>;
   private readonly intrinsicSize: number;
 
@@ -44,10 +54,15 @@ export class ManifestSpriteSet {
     const raw = fs.readFileSync(path.join(baseDir, 'manifest.json'), 'utf8');
     const manifest = JSON.parse(raw) as Partial<ShimejiManifest>;
     const sprites = Array.isArray(manifest.sprites) ? manifest.sprites : [];
-    this.intrinsicSize = sprites[0]?.width ?? 512;
+    const primarySprite = sprites.find((s) => s?.id === 'shime1') ?? sprites[0];
+    this.intrinsicSize = manifest.spriteWidth ?? primarySprite?.width ?? 512;
     for (const s of sprites) {
       if (s && typeof s.id === 'string' && typeof s.originalPath === 'string') {
-        this.spriteById.set(s.id, path.join(baseDir, s.originalPath));
+        this.spriteById.set(s.id, {
+          filePath: path.join(baseDir, s.originalPath),
+          width: s.width,
+          height: s.height,
+        });
       }
     }
     this.animations =
@@ -61,8 +76,8 @@ export class ManifestSpriteSet {
   /** Returns all unique sprite keys and file paths for preloading in Webview. */
   public getAllSpriteEntries(): Map<string, string> {
     const map = new Map<string, string>();
-    for (const [id, filePath] of this.spriteById.entries()) {
-      map.set(id, filePath);
+    for (const [id, entry] of this.spriteById.entries()) {
+      map.set(id, entry.filePath);
     }
     return map;
   }
@@ -98,8 +113,8 @@ export class ManifestSpriteSet {
       t -= frame.durationMs;
     }
 
-    const filePath = this.spriteById.get(chosen.spriteId);
-    if (!filePath) {
+    const entry = this.spriteById.get(chosen.spriteId);
+    if (!entry) {
       return undefined;
     }
 
@@ -107,8 +122,10 @@ export class ManifestSpriteSet {
     const flipX = facing === 'right';
     return {
       key: chosen.spriteId,
-      filePath,
+      filePath: entry.filePath,
       flipX,
+      width: entry.width,
+      height: entry.height,
     };
   }
 

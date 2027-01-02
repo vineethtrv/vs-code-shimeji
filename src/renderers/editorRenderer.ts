@@ -49,12 +49,16 @@ export class EditorRenderer implements vscode.Disposable {
         for (const pet of snapshots) {
           let spritePath: string | undefined;
           let flipX = false;
+          let frameWidth: number | undefined;
+          let frameHeight: number | undefined;
 
           const manifestSet = this.manifestSets.get(pet.characterId);
           if (manifestSet) {
             const resolved = manifestSet.resolveFrame(pet.state, pet.facing, pet.stateElapsedMs);
             spritePath = resolved?.filePath;
             flipX = resolved?.flipX ?? false;
+            frameWidth = resolved?.width;
+            frameHeight = resolved?.height;
           } else {
             const key = `${pet.characterId}:${pet.state}:${pet.facing}`;
             spritePath = this.spritePaths.get(key);
@@ -65,11 +69,14 @@ export class EditorRenderer implements vscode.Disposable {
           }
 
           const targetSize = pet.width;
-          const intrinsicSize = manifestSet
-            ? manifestSet.getIntrinsicSize()
-            : spritePath.endsWith('.webp')
-              ? 512
-              : 64;
+          const intrinsicSize =
+            frameWidth && frameHeight
+              ? Math.max(frameWidth, frameHeight)
+              : manifestSet
+                ? manifestSet.getIntrinsicSize()
+                : spritePath.endsWith('.webp')
+                  ? 512
+                  : 64;
           const scale = targetSize / intrinsicSize;
 
           const maxX = Math.max(0, this.editorWidth - targetSize);
